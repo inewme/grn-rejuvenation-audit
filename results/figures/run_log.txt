@@ -1,0 +1,33 @@
+﻿           type                       factors  size  rejuvenation_frac  drift_frac  dir_coupling  gain_vs_EZH2
+ Astrocyte_qNSC         Bmp6, Pcbd1, Ar, Bbc3     4           0.916187    1.000000        0.5447     1691311.9
+ Astrocyte_qNSC      Bmp6, Pcbd1, Bbc3, Bcl6b     4           0.951211    1.000000        0.5521     1755968.3
+ Astrocyte_qNSC        Bmp6, Pcbd1, Ar, Bcl6b     4           0.905835    1.000000        0.5569     1672202.0
+ Astrocyte_qNSC         Bmp6, Ar, Bbc3, Bcl6b     4           0.983650    0.406091        0.5691     1815851.6
+ Astrocyte_qNSC             Bmp6, Pcbd1, Bbc3     3           0.883747    1.000000        0.5856     1631426.7
+            OPC  Mnt, Nupr1, Zfp384, Calcoco1     4           1.000000    0.062553        1.0000       37795.4
+            OPC   Mnt, Lmo4, Zfp384, Calcoco1     4           0.999960    0.070401        1.0000       37793.9
+            OPC Mnt, Notch1, Zfp384, Calcoco1     4           0.999953    0.121254        1.0000       37793.6
+Oligodendrocyte        Ebf1, Eya4, Hes1, Per3     4           1.000000    0.466274        0.8838      422939.7
+Oligodendrocyte        Dab2, Eya4, Hes1, Per3     4           0.983091    0.505158        0.8580      415788.0
+Oligodendrocyte        Sox3, Eya4, Hes1, Per3     4           0.947580    0.682321        0.8591      400769.2
+      Microglia                    Alx3, Alx4     2           0.000000    0.000000        0.4535           NaN
+      Microglia                   Alx3, Nr1i2     2           0.165480    0.000000        0.5362           inf
+      Microglia                 Alx3, Ankrd22     2           0.065875    0.000000        0.5390           inf
+      Microglia                   Alx3, Foxc2     2           0.063163    0.000000        0.5507           inf
+      Microglia                   Alx3, Hesx1     2           0.144583    0.000000        0.5690           inf
+     Neuroblast                     Ahr, Alx3     2           0.000000    0.000000        0.4055           NaN
+     Neuroblast                     Ahr, Klf5     2           0.041236    0.000000        0.4229           inf
+     Neuroblast                     Ahr, Hes1     2           0.189319    0.000000        0.4280           inf
+     Neuroblast                   Ahr, Arntl2     2           0.161180    0.000000        0.4626           inf
+     Neuroblast                     Ahr, Npm2     2           0.195828    0.000000        0.5041           inf
+    Endothelial      Msx1, Smad7, Tef, Arntl2     4           0.915950    0.832453        0.9131       61320.1
+    Endothelial      Msx1, Smad7, Tef, Pdcd11     4           0.915911    0.843788        0.9131       61317.5
+    Endothelial       Msx1, Smad7, Tef, Pttg1     4           0.915832    0.947808        0.9131       61312.2
+    Endothelial    Msx1, Smad7, Pttg1, Pdcd11     4           0.915781    0.958456        0.9131       61308.8
+    Endothelial   Htatip2, Msx1, Smad7, Pttg1     4           0.915624    0.961000        0.9131       61298.3
+        Cycling                   Ahr, Ankrd7     2           0.000000    0.000000        0.4259           NaN
+        Cycling                  Ahr, Creb3l4     2           0.221663    0.000000        0.5001           inf
+        Cycling                    Ahr, Ptf1a     2           0.088530    0.000000        0.5238           inf
+        Cycling                    Ahr, Mecom     2           0.342721    0.000000        0.5280           inf
+        Cycling                      Ahr, Erg     2           0.313474    0.000000        0.5512           inf
+FIGURES_TABLES_DONE

@@ -1,0 +1,5 @@
+source,treatment,n,pasta_med,drift_bulk,drift_percell_med
+AdipoA,Tg-,510,-11.85,0.0,0.1014
+AdipoA,Tg+,185,-7.27,0.0493,0.1783
+LungMyo,Tg-,247,-7.21,0.0,0.0834
+LungMyo,Tg+,110,-6.85,0.0075,0.0901

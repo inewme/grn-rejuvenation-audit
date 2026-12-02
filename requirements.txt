@@ -1,0 +1,13 @@
+# Python 3.11 (env: mptr)
+scanpy==1.11.5
+anndata
+h5py
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+pyaging
+scnym==0.3.2
+palantir
+pypdf

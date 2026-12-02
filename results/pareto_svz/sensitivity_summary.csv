@@ -1,0 +1,8 @@
+type,damp_jaccard_025,damp_jaccard_075,damp_top_agree,damp_rej_rho,pool30_top,top_candidate
+Astrocyte_qNSC,1.0,1.0,True,0.997,False,"Ar, Bbc3, Bcl6b, Epor"
+OPC,0.71,0.633,True,1.0,False,"Mnt, Lmo4, Nupr1, Zfp384"
+Oligodendrocyte,1.0,1.0,True,0.995,False,"Eya4, Per3, Bcl6b, Btbd11"
+Microglia,0.935,0.902,True,0.997,True,"Foxq1, Hoxb1, Il17a, Irf6"
+Neuroblast,0.907,0.908,True,0.998,False,"Foxc2, Nfatc2, Npm2, Nr1i2"
+Endothelial,0.935,0.882,True,0.998,False,"Tef, Pdcd11, Arntl2, Bhlhe41"
+Cycling,1.0,1.0,True,0.995,True,"Creb3l4, Dppa5a, Erg, Mecom"

@@ -1,0 +1,8 @@
+cell_type,tage_young,tage_old,tage_PR,PR_younger,rejuvenation_frac_tage,span,valid
+Astrocyte_qNSC,10.014,8.726,5.89,True,-2.203,-1.288,True
+Cycling,-13.938,-14.327,-17.327,True,-7.701,-0.389,False
+Endothelial,-2.264,-3.15,5.031,False,9.242,-0.886,False
+Microglia,23.98,24.092,26.006,False,-17.077,0.112,False
+Neuroblast,-14.158,-7.376,-7.178,False,-0.029,6.782,True
+OPC,11.96,17.15,13.337,True,0.735,5.19,True
+Oligodendrocyte,8.218,11.187,18.212,False,-2.367,2.969,True

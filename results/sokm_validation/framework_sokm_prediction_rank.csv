@@ -1,0 +1,5 @@
+dataset,combination,pred_drift,rank_drift,n_combos,pred_rej_mag,rank_rej
+msc_screen,SOKM,0.847,1,15,0.297,1
+msc_screen,SOK,0.79,2,15,0.239,5
+adipo_screen,SOKM,1.809,1,15,0.021,3
+adipo_screen,SOK,1.614,2,15,0.01,9

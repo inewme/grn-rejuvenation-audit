@@ -1,0 +1,9 @@
+tissue,age,treatment,n,n_total,n_clusters,compL2_vs_doxneg
+msc_sokm,Young,Tg+/Dox+,5135,6933,12,0.8098585114528942
+msc_sokm,Young,Tg+/Dox-,1129,1558,7,0.0
+msc_sokm,Young,NegCtrl,132,166,7,0.9374610450398373
+msc_sokm,Young,Tg-/Dox+,415,542,9,0.6985233997763491
+msc_sokm,Aged,Tg+/Dox+,6197,8363,12,0.8033431207122221
+msc_sokm,Aged,Tg+/Dox-,1017,1392,7,0.0
+msc_sokm,Aged,NegCtrl,147,197,6,0.9224001084473963
+msc_sokm,Aged,Tg-/Dox+,828,1121,10,0.8774050730936214

@@ -1,0 +1,18 @@
+# data are public but large; re-download per manifest scripts
+data/raw/
+data/myo_grn/*.h5ad
+data/roux_grn/*.h5ad
+data/metacells/*.h5ad
+*.h5ad
+*.h5
+*.rds
+*.RData
+results/netID_grn*/
+results/netID_grn_myo/
+results/roux_grn/
+results/grn_*/
+docs/asiabani_manuscript.pdf
+__pycache__/
+*.pyc
+.Rhistory
+.Rproj.user

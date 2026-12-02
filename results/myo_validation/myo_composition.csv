@@ -1,0 +1,5 @@
+source,treatment,n,compL2_vs_Tgneg
+AdipoA,Tg+,185,0.506
+AdipoA,Tg-,510,0.0
+LungMyo,Tg+,110,0.124
+LungMyo,Tg-,247,0.0

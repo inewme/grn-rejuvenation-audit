@@ -1,0 +1,8 @@
+dataset,readout,n,rho_full,loo_rho_min,loo_rho_max,loo_frac_positive
+msc_screen,expr_correlation,15,0.506,0.433,0.598,1.0
+msc_screen,cluster_composition,15,0.604,0.512,0.679,1.0
+msc_screen,scNym_confidence,15,0.318,0.16,0.464,1.0
+msc_screen,FISHER_combined,3,0.0103,0.0075,0.0716,
+adipo_screen,expr_correlation,15,0.442,0.322,0.538,1.0
+adipo_screen,scNym_confidence,15,0.489,0.398,0.582,1.0
+adipo_screen,FISHER_combined,2,0.0384,0.0642,0.0988,

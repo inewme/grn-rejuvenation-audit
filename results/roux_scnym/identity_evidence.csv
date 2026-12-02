@@ -1,0 +1,6 @@
+dataset,readout,rho,p,n,fisher_chi2,fisher_p
+msc_screen,expr_correlation,0.506,0.0544,15,16.73,0.0103
+msc_screen,cluster_composition,0.604,0.0172,15,16.73,0.0103
+msc_screen,scNym_confidence,0.318,0.2483,15,16.73,0.0103
+adipo_screen,expr_correlation,0.442,0.0988,15,10.12,0.0384
+adipo_screen,scNym_confidence,0.489,0.0642,15,10.12,0.0384

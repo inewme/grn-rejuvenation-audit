@@ -1,0 +1,5 @@
+tissue,age,treatment,n,n_total,n_clusters,compL2_vs_doxneg
+adipo_sokm,Young,Tg+,3813,8105,12,0.43953321264361894
+adipo_sokm,Young,Tg-,3541,7647,12,0.0
+adipo_sokm,Aged,Tg+,4170,8829,12,0.45677159194427663
+adipo_sokm,Aged,Tg-,3476,7288,12,0.0
