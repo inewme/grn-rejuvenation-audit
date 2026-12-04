@@ -1,0 +1,32 @@
+﻿(22324, 4000)
+python.exe : Traceback (most recent call last):
+所在位置 行:15 字符: 2219
++ ... | Out-Null; & "D:\program\bioinformaticsEnv\envs\mptr\python.exe" -u  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\program\bioinformaticsEnv\envs\mptr\Lib\site-packages\pandas\core\indexing.py", line 967, in _validate_tuple
+_indexer
+    self._validate_key(k, i)
+  File "D:\program\bioinformaticsEnv\envs\mptr\Lib\site-packages\pandas\core\indexing.py", line 1615, in _validate_key
+    raise ValueError(f"Can only index by location with a [{self._valid_types}]")
+ValueError: Can only index by location with a [integer, integer slice (START point is INCLUDED, END point is EXCLUDED),
+ listlike of integers, boolean array]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "D:\program\bioinformaticsEnv\envs\mptr\Lib\site-packages\pandas\core\indexing.py", line 1185, in __getitem__
+['lane', 'condition', 'total_counts', 'n_genes', 'mt_frac', 'leiden', 'cell_type', 'pastamouse', 'scNym', 'scNym_confidence']
+    return self._getitem_tuple(key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\program\bioinformaticsEnv\envs\mptr\Lib\site-packages\pandas\core\indexing.py", line 1691, in _getitem_tuple
+    tup = self._validate_tuple_indexer(tup)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\program\bioinformaticsEnv\envs\mptr\Lib\site-packages\pandas\core\indexing.py", line 969, in _validate_tuple
+_indexer
+    raise ValueError(
+ValueError: Location based indexing can only have [integer, integer slice (START point is INCLUDED, END point is EXCLUD
+ED), listlike of integers, boolean array] types

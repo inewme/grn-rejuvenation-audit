@@ -1,0 +1,5 @@
+label,h5ad,n_cells,root,skip
+Myo_AdipoA_Tgneg,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\myo_grn\Myo_AdipoA_Tgneg_cells.h5ad,510,AGTCAACGTCTGCAAT-3,ok
+Myo_AdipoA_Tgpos,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\myo_grn\Myo_AdipoA_Tgpos_cells.h5ad,185,CACTTCGCAAAGGCAC-2,ok
+Myo_LungMyo_Tgneg,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\myo_grn\Myo_LungMyo_Tgneg_cells.h5ad,247,TGCGACGGTGAGATAT-7,ok
+Myo_LungMyo_Tgpos,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\myo_grn\Myo_LungMyo_Tgpos_cells.h5ad,110,CGGGCATTCCAAACCA-6,ok

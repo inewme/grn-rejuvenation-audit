@@ -1,0 +1,8 @@
+type,n_aging_driver,n_identity,n_both
+Astrocyte_qNSC,1088,79,0
+OPC,3762,114,3
+Oligodendrocyte,1301,49,1
+Microglia,834,118,0
+Neuroblast,689,81,0
+Endothelial,2008,116,1
+Cycling,228,78,0

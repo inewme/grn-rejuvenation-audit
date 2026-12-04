@@ -1,0 +1,8 @@
+type,pool_size,frontier_n,true_frontier_max_rejuvenation_frac,selected_representatives_max,dir_coupling_min_size2,dir_coupling_min_size3,dir_coupling_min_size4
+Astrocyte_qNSC,49,22,1.0,0.984,0.677,0.586,0.545
+OPC,48,25,1.0,1.0,,,1.0
+Oligodendrocyte,36,12,1.0,1.0,,,0.572
+Microglia,50,138,1.0,0.165,0.454,0.669,0.683
+Neuroblast,49,482,1.0,0.196,0.406,0.529,0.562
+Endothelial,49,31,1.0,0.916,,,0.913
+Cycling,50,163,1.0,0.343,0.426,0.682,0.699

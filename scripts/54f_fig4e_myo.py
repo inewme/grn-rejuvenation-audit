@@ -94,7 +94,8 @@ for k, (name, lab) in enumerate(srcs):
             ha="left", va="top", fontsize=9)
 ax.set_xlabel("predicted identity-influence score")
 ax.set_ylabel("density")
-ax.set_title("(e) Msx1 identity-influence vs null\n(both sources within null = identity-safe)")
+ax.set_title("(e) Msx1 identity-influence vs single-TF null\n"
+             "(within null = no topological flag; not evidence of safety)")
 ax.legend(fontsize=8, loc="upper right")
 
 ax = axes[1]

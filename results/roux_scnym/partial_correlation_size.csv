@@ -1,0 +1,7 @@
+dataset,readout,n,partial_spearman_drift_given_size,p_partial_perm,delta_r2_size_plus_drift,p_increment_freedman_lane,n_perm
+adipo_screen,expr,15,-0.001,0.9978,0.0,0.9978,10000
+adipo_screen,scnym,15,0.108,0.715,0.0096,0.715,10000
+adipo_screen,comp,15,0.045,0.8787,0.0019,0.8787,10000
+msc_screen,expr,15,-0.31,0.2646,0.0415,0.2646,10000
+msc_screen,scnym,15,-0.366,0.2692,0.0776,0.2692,10000
+msc_screen,comp,15,0.156,0.6044,0.0142,0.6044,10000

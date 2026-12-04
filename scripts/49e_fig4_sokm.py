@@ -2,10 +2,13 @@
 # independent SOKM timecourse experiments (GSE176206 msc_sokm/adipo_sokm).
 # Panels: (a) group-level identity drift bars per tissue;
 #         (b) trajectory: per-cell drift + pasta along velocity pseudotime bins;
-#         (c) framework prediction rank table annotation (drawn as text).
+#         (c) framework prediction rank table annotation (drawn as text);
+#         (e) myogenic Msx1 negative control (produced by 54f; embedded here so
+#             Fig 4 is submitted as a single complete figure, reviewer round-6 F5).
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.image as mpimg
 import pandas as pd
 import numpy as np
 import os
@@ -15,7 +18,8 @@ OUT = os.path.join(BASE, "results", "figures")
 SV = os.path.join(BASE, "results", "sokm_validation")
 os.makedirs(OUT, exist_ok=True)
 
-fig, axes = plt.subplots(2, 2, figsize=(11, 8.5))
+fig, axes = plt.subplots(3, 2, figsize=(11, 12.5),
+                         gridspec_kw={"height_ratios": [1, 1, 1.15]})
 
 # (a) group-level drift bars
 ax = axes[0, 0]
@@ -78,5 +82,20 @@ tab.auto_set_font_size(False); tab.set_fontsize(9); tab.scale(1, 1.4)
 ax.set_title("(d) framework SOKM identity-cost prediction\n(from screen GRNs, before this experiment)", fontsize=9)
 
 plt.tight_layout()
+
+# ---- (e) Msx1 negative control, embedded from 54f product ----
+img_path = os.path.join(OUT, "fig4e_myo_msx1.png")
+if os.path.exists(img_path):
+    # hide the two placeholder cells of the third row and span one image axes
+    axes[2, 0].set_visible(False)
+    axes[2, 1].set_visible(False)
+    axE = fig.add_axes([0.06, 0.005, 0.88, 0.30])
+    axE.axis("off")
+    axE.imshow(mpimg.imread(img_path))
+else:
+    axes[2, 0].set_visible(False)
+    axes[2, 1].axis("off")
+    axes[2, 1].text(0.5, 0.5, "(e) missing: run 54f first", ha="center", va="center")
+
 plt.savefig(os.path.join(OUT, "fig4_sokm_validation.png"), dpi=200)
 print("FIG4_DONE", flush=True)

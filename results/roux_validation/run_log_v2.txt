@@ -1,0 +1,53 @@
+﻿
+===== msc_screen =====
+aging module genes=1152 (thr=0.250)
+factor-aging correlations (Aged NT cells): {'S': 0.255, 'O': 0.348, 'K': 0.578, 'M': 0.523}
+GRN nodes=1307, aging in GRN=81
+       dataset combination  pasta_shift_aged  V1_factor_mean  V2_dose_weighted  V3_grn_norm_signed  V4_grn_mag_norm
+0   msc_screen           S             0.719        0.255246          0.000001            0.000633         0.000861
+1   msc_screen           O            -1.377        0.347562          0.013043            0.016779         0.044166
+2   msc_screen           K            -0.467        0.577504          0.013317            0.158192         0.208886
+3   msc_screen           M            -0.447        0.523339         -0.086156            0.054831         0.068380
+4   msc_screen          SO            -3.050        0.301404          0.012116            0.008706         0.022427
+5   msc_screen          SK            -5.021        0.416375          0.025973            0.079412         0.104728
+6   msc_screen          SM            -0.796        0.389293         -0.019616            0.027732         0.034610
+7   msc_screen          OK            -2.731        0.462533          0.000363            0.087485         0.119230
+8   msc_screen          OM            -1.439        0.435451         -0.014262            0.035805         0.054748
+9   msc_screen          KM             1.114        0.550422         -0.055051            0.106511         0.133524
+10  msc_screen         SOK            -2.122        0.393437         -0.002369            0.058534         0.079657
+11  msc_screen         SOM            -0.073        0.375382         -0.039182            0.024081         0.036736
+12  msc_screen         SKM            -0.971        0.452030          0.003843            0.071219         0.089209
+13  msc_screen         OKM             0.611        0.482802          0.006265            0.076600         0.098869
+14  msc_screen        SOKM            -1.291        0.425913         -0.018657            0.057609         0.074282
+
+===== adipo_screen =====
+aging module genes=148 (thr=0.250)
+factor-aging correlations (Aged NT cells): {'S': -0.03, 'O': 0.366, 'K': 0.357, 'M': 0.576}
+GRN nodes=1427, aging in GRN=16
+         dataset combination  pasta_shift_aged  V1_factor_mean  V2_dose_weighted  V3_grn_norm_signed  V4_grn_mag_norm
+0   adipo_screen           S             5.983       -0.029520          0.000470            0.000269         0.000913
+1   adipo_screen           O             2.588        0.365756          0.022369            0.003672         0.005588
+2   adipo_screen           K             2.229        0.357055         -0.040187           -0.000841         0.004561
+3   adipo_screen           M            -3.797        0.576064          0.010561            0.014354         0.016015
+4   adipo_screen          SO             3.871        0.168118          0.004002            0.001971         0.003019
+5   adipo_screen          SK             6.936        0.163767         -0.006720           -0.000286         0.002475
+6   adipo_screen          SM             7.539        0.273272         -0.039627            0.007312         0.008356
+7   adipo_screen          OK             2.211        0.361405          0.019334            0.001415         0.004885
+8   adipo_screen          OM             4.646        0.470910         -0.037961            0.009013         0.010691
+9   adipo_screen          KM            -2.375        0.466559         -0.013434            0.006756         0.007541
+10  adipo_screen         SOK             6.554        0.231097         -0.024007            0.001033         0.003366
+11  adipo_screen         SOM             4.904        0.304100          0.016197            0.006098         0.007243
+12  adipo_screen         SKM            -1.235        0.301199          0.008420            0.004594         0.005168
+13  adipo_screen         OKM             2.891        0.432958         -0.025210            0.005728         0.006848
+14  adipo_screen        SOKM             2.861        0.317339         -0.005359            0.004364         0.005219
+
+         dataset             variant  rho_vs_shift_directional  p_perm  null_abs_rho_p95   n
+0    msc_screen      V1_factor_mean                 -0.260714  0.3425          0.521429  15
+1    msc_screen    V2_dose_weighted                  0.482143  0.0620          0.507143  15
+2    msc_screen  V3_grn_norm_signed                  0.007143  0.9875          0.517857  15
+3    msc_screen     V4_grn_mag_norm                 -0.014286  0.9610          0.525000  15
+4  adipo_screen      V1_factor_mean                  0.667857  0.0085          0.518036  15
+5  adipo_screen    V2_dose_weighted                  0.357143  0.1960          0.518036  15
+6  adipo_screen  V3_grn_norm_signed                 -0.232143  0.4040          0.507143  15
+7  adipo_screen     V4_grn_mag_norm                 -0.307143  0.2610          0.514286  15
+ROUX_VALIDATION_V2_DONE

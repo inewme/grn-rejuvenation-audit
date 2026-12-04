@@ -1,0 +1,3 @@
+dataset,rho_expr,rho_scnym,rho_comp,fisher_p_nominal,fisher_p_empirical,sokm_vs_random4_p,youngGRN_expr,youngGRN_scnym,youngGRN_comp
+msc_screen,0.559,0.432,0.625,0.0026,0.008,0.768,0.656,0.636,0.696
+adipo_screen,0.272,0.386,0.229,0.2585,0.25,0.324,0.491,0.304,0.316

@@ -1,0 +1,3 @@
+dataset,fisher_size_only_chi2,fisher_size_only_p_nominal,fisher_size_only_p_empirical,fisher_framework_p_empirical_msc008_adipo0250
+adipo_screen,9.77,0.1347,0.142,see identity_axis_robustness.csv
+msc_screen,32.35,0.0,0.0,see identity_axis_robustness.csv

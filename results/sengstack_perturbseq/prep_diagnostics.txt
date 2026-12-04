@@ -1,0 +1,31 @@
+reading obs/var via h5py ...
+cells=36514 genes=36601 | guide TFs=200 | NT cols=6
+TFs without full 4 guides: ['DLX5', 'PHOX2A']
+class counts (dominance rule): {'WT': 6809, 'mixed': 5685, 'NT': 1182}
+strict one-TF-only cells: 13895 (reference; dominance keeps 22838)
+assigned TF-direction cells: 22838, distinct groups: 398
+passage counts: {'PERT': 29705, 'PD32': 4348, 'PD26': 1880, 'PD14': 581}
+SampleName counts: {'UNKNOWN': 29705, 'PD32': 4348, 'PD26': 1880, 'PD14': 581}
+SampleName x passage:
+passage     PD14  PD26  PD32   PERT
+SampleName                         
+PD14         581     0     0      0
+PD26           0  1880     0      0
+PD32           0     0  4348      0
+UNKNOWN        0     0     0  29705
+CRA aggregate vs sum-of-guides agreement: 0.9703
+per-TF-direction n>=30: 326 of 398; n range 1-197
+per-TF n>=30 (both dirs summed): 196
+groups kept: 330
+group size range: (30, 4348)
+groups with 30<=n<40 (borderline): 53: ['ATF7_CRA_PERT', 'ATG4C_CRA_PERT', 'ATG4D_CRI_PERT', 'BSX_CRA_PERT', 'CEBPB_CRA_PERT', 'DLX5_CRA_PERT', 'DRGX_CRA_PERT', 'EGR1_CRA_PERT', 'EOMES_CRA_PERT', 'ESX1_CRI_PERT']
+NetID subset (PD32 WT + NT): 5530 cells
+  block 0-2048 done
+  block 6144-8192 done
+  block 12288-14336 done
+  block 18432-20480 done
+  block 24576-26624 done
+  block 30720-32768 done
+duplicated gene symbols: 0 (first occurrence kept for log pseudobulk)
+NetID subset saved: D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\sengstack_perturbseq\pd32_control_cells.h5ad | 5530 cells x 11083 genes | root=AACTCAGCACAACGCC-1
+pseudobulks saved (chunked)

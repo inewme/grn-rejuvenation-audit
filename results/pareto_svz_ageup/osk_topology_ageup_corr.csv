@@ -1,0 +1,2 @@
+n,rho_ageup,p_spearman,fisherz_ci95_low,fisherz_ci95_high,perm_null_p95_abs,p_exact_permutation_two_sided,n_permutations
+5,0.447,0.45,-0.72,0.95,0.894,0.5,120

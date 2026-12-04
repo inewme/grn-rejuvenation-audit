@@ -1,0 +1,45 @@
+﻿
+===== msc_screen =====
+GRN nodes=1307, lfc quantiles=[-0.079  0.052  0.175  0.271  0.501]
+GRN nodes=1307, aging module=81, identity module=314
+       dataset combination  rej_signed   rej_mag  drift_mag  pasta_shift_aged  identity_drift_aged
+0   msc_screen           S    0.000633  0.000861   0.071229             0.719               0.0034
+1   msc_screen           O    0.016779  0.044166   0.146538            -1.377               0.0028
+2   msc_screen           K    0.158192  0.208886   0.602776            -0.467               0.0026
+3   msc_screen           M    0.054831  0.068380   0.085096            -0.447               0.0028
+4   msc_screen          SO    0.017411  0.044854   0.216848            -3.050               0.0053
+5   msc_screen          SK    0.158825  0.209455   0.667942            -5.021               0.0066
+6   msc_screen          SM    0.055463  0.069220   0.152364            -0.796               0.0063
+7   msc_screen          OK    0.174971  0.238460   0.724999            -2.731               0.0059
+8   msc_screen          OM    0.071609  0.109495   0.229042            -1.439               0.0062
+9   msc_screen          KM    0.213023  0.267047   0.663027             1.114               0.0078
+10  msc_screen         SOK    0.175603  0.238971   0.790130            -2.122               0.0077
+11  msc_screen         SOM    0.072242  0.110207   0.295653            -0.073               0.0080
+12  msc_screen         SKM    0.213656  0.267628   0.724624            -0.971               0.0067
+13  msc_screen         OKM    0.229801  0.296606   0.785078             0.611               0.0048
+14  msc_screen        SOKM    0.230434  0.297129   0.846649            -1.291               0.0076
+
+===== adipo_screen =====
+GRN nodes=1427, lfc quantiles=[-0.002  0.056  0.116  0.151  0.254]
+GRN nodes=1427, aging module=16, identity module=676
+         dataset combination  rej_signed   rej_mag  drift_mag  pasta_shift_aged  identity_drift_aged
+0   adipo_screen           S    0.000269  0.000913   0.692342             5.983               0.0031
+1   adipo_screen           O    0.003672  0.005588   0.666069             2.588               0.0012
+2   adipo_screen           K   -0.000841  0.004561   0.344216             2.229               0.0017
+3   adipo_screen           M    0.014354  0.016015   0.214413            -3.797               0.0021
+4   adipo_screen          SO    0.003941  0.006038   1.302864             3.871               0.0020
+5   adipo_screen          SK   -0.000572  0.004950   1.024921             6.936               0.0043
+6   adipo_screen          SM    0.014624  0.016712   0.892798             7.539               0.0024
+7   adipo_screen          OK    0.002830  0.009769   0.975956             2.211               0.0012
+8   adipo_screen          OM    0.018026  0.021383   0.867084             4.646               0.0020
+9   adipo_screen          KM    0.013513  0.015083   0.549881            -2.375               0.0015
+10  adipo_screen         SOK    0.003100  0.010097   1.614140             6.554               0.0051
+11  adipo_screen         SOM    0.018295  0.021728   1.498955             4.904               0.0018
+12  adipo_screen         SKM    0.013782  0.015504   1.221396            -1.235               0.0017
+13  adipo_screen         OKM    0.017185  0.020543   1.174560             2.891               0.0036
+14  adipo_screen        SOKM    0.017454  0.020876   1.808714             2.861               0.0040
+
+         dataset  n_combos  rho_signed_vs_shift  p_signed  rho_mag_vs_absshift     p_mag  rho_drift_vs_iddrift   p_drift  null_rho_signed_p95  null_rho_drift_p95  p_null_signed  p_null_drift
+0    msc_screen        15             0.032143  0.909462            -0.032143  0.909462              0.505809  0.054401                0.464               0.744          0.926         0.470
+1  adipo_screen        15            -0.003571  0.989921             0.007143  0.979844              0.442258  0.098804                0.493               0.537          0.990         0.146
+ROUX_VALIDATION_DONE

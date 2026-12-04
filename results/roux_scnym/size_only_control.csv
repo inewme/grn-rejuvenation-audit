@@ -1,0 +1,7 @@
+dataset,readout,rho_framework_predicted_drift,p_framework,rho_size_only,p_size_only_nominal,p_size_only_perm,size_beats_framework
+adipo_screen,expr,0.272,0.3264,0.358,0.1898,0.174,True
+adipo_screen,comp,0.229,0.4126,0.263,0.3431,0.342,True
+adipo_screen,scnym,0.386,0.1556,0.423,0.1161,0.118,True
+msc_screen,expr,0.559,0.0301,0.753,0.0012,0.004,True
+msc_screen,comp,0.625,0.0127,0.649,0.0089,0.012,True
+msc_screen,scnym,0.432,0.1077,0.649,0.0089,0.016,True

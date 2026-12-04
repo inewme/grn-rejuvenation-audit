@@ -7,6 +7,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from scipy.stats import spearmanr
 
 BASE = r"D:\code\bioinformatics\yinguojiyintiaokongwangluo"
 OUT = os.path.join(BASE, "results", "figures")
@@ -19,8 +20,25 @@ types = ["Astrocyte_qNSC", "OPC", "Oligodendrocyte", "Neuroblast", "Endothelial"
 controls = pd.read_csv(os.path.join(PS, "controls_summary.csv"))
 
 # ---- Fig 1: SVZ Pareto frontiers (7 panels) ----
-fig, axes = plt.subplots(2, 4, figsize=(17, 8))
+# Reviewer round-6 F1/F2: x axis now shows RAW propagated identity drift
+# (symlog) because the previous "frac of max" label was wrong -- the drift
+# denominator differed per type (pool max where nonzero, 1e-12 fallback where
+# the identity module was unreachable), producing 0-1e12 pseudo-axes. Raw
+# within-type values are directly comparable inside a panel; panels are not
+# mutually comparable and the caption says so. Legend deduplication: the OPC
+# "OSK_partial(Pou5f1+Sox2+Klf4+Myc)" row is OSKM (4 factors) and is merged;
+# EZH2ref/EZH2 duplicate rows (Microglia, Cycling) are drawn once. Insets list
+# the top-3 selected representatives per type (legend promise fulfilled).
+# Round-2 B1: insets now lead with the Table-2 flagship per type so that
+# figure, Table 2 and text name the same combinations.
+pred_all = pd.read_csv(os.path.join(PS, "predictions.csv"))
+# Round-2 R1: per-panel legends collided with the bottom-right inset boxes in
+# three panels; use one deduplicated figure-level legend below the grid and
+# raise the inset z-order so it stays fully readable.
+fig, axes = plt.subplots(2, 4, figsize=(17, 8.8))
 axes = axes.ravel()
+leg_handles, leg_labels = [], []
+seen_leg = set()
 for ax, ty in zip(axes, types):
     f = os.path.join(PS, f"{ty}_pareto_frontier.csv")
     if not os.path.exists(f):
@@ -28,81 +46,138 @@ for ax, ty in zip(axes, types):
         continue
     fr = pd.read_csv(f)
     c = controls[controls.type == ty]
-    ax.scatter(fr.drift_frac, fr.rejuvenation_frac, s=18, color="#d62728", label="Pareto frontier", zorder=3)
+    ax.scatter(fr.drift_raw, fr.rejuvenation_frac, s=18, color="#d62728",
+               label="Pareto frontier", zorder=3)
+    seen = set()
     for _, cc in c.iterrows():
-        if cc.control.startswith("OSK"):
-            m, col, lb = "o", "#1f77b4", cc.control
-        elif cc.control == "EZH2":
-            m, col, lb = "^", "#2ca02c", "EZH2"
-        elif cc.control.startswith("EZH2ref"):
+        if cc.control.startswith("OSK_partial"):
+            continue  # duplicate of OSKM (the label lists 4 factors incl. Myc)
+        if cc.control.startswith("EZH2ref"):
+            if "EZH2" in seen:
+                continue
             m, col, lb = "^", "#2ca02c", "EZH2 (no OSK anchor)"
+            seen.add("EZH2")
+        elif cc.control.startswith("OSK"):
+            m, col, lb = "o", "#1f77b4", "OSK baseline"
+        elif cc.control == "EZH2":
+            if "EZH2" in seen:
+                continue
+            m, col, lb = "^", "#2ca02c", "EZH2"
+            seen.add("EZH2")
         elif cc.control == "OSKM":
             m, col, lb = "s", "#9467bd", "OSKM"
         else:
-            m, col, lb = "x", "#7f7f7f", cc.control
-        ax.scatter(cc.drift_frac, cc.rejuvenation_frac, marker=m, s=70, color=col, zorder=4, label=lb)
+            m, col, lb = "x", "#7f7f7f", "random same-size control (one draw)"
+        ax.scatter(cc.drift_raw, cc.rejuvenation_frac, marker=m, s=70, color=col,
+                   zorder=4, label=lb)
+    ax.set_xscale("symlog", linthresh=1e-6)
     ax.set_title(ty, fontsize=10)
-    ax.set_xlabel("identity drift (frac of max)")
+    ax.set_xlabel("predicted identity drift (raw, propagated influence)")
     ax.set_ylabel("rejuvenation capacity (frac of max)")
-    ax.legend(fontsize=6, loc="best")
+    handles, labels = ax.get_legend_handles_labels()
+    for h, l in zip(handles, labels):
+        if l not in seen_leg:
+            leg_handles.append(h)
+            leg_labels.append(l)
+            seen_leg.add(l)
+    # inset: Table-2 flagship representative (highest-capacity member of the
+    # per-type selected set) first, then the next coupling-ranked selected
+    # representatives -- keeps figure, Table 2 and text mutually consistent
+    # (review round-2 B1).
+    sel = pred_all[pred_all.type == ty].head(5)
+    if len(sel):
+        flag = sel.rejuvenation_frac.idxmax()
+        others = [i for i in sel.index if i != flag][:2]
+        lines = [f"{sel.loc[i].factors} ({sel.loc[i].rejuvenation_frac:.2f})"
+                 for i in [flag] + others]
+        txt = "selected representatives:\n" + "\n".join(lines)
+        ax.text(0.98, 0.02, txt, transform=ax.transAxes, ha="right", va="bottom",
+                fontsize=5.5, zorder=10,
+                bbox=dict(boxstyle="round", fc="white", ec="0.7", alpha=0.9))
 axes[-1].set_visible(False)
-plt.tight_layout()
+fig.legend(leg_handles, leg_labels, loc="upper center", ncol=5, fontsize=8,
+           frameon=False, bbox_to_anchor=(0.5, 1.0))
+plt.tight_layout(rect=[0, 0, 1, 0.955])
 plt.savefig(os.path.join(OUT, "fig1_svz_pareto_frontiers.png"), dpi=300)
 plt.close()
 
 # ---- Fig 2: Roux validation (a) variant rhos (b) identity axis ----
+# Reviewer round-6 F3/F4: panel (a) now includes the pre-specified main
+# prediction (script-43 signed propagation influence, rho 0.03 / -0.004) that
+# carries the Section 2.3 headline; panel (b) is regenerated from the audited
+# per-combination table (55 rerun) with the audited Spearman values and SOKM
+# highlighted, matching Fig 3 and the text.
 R = pd.read_csv(os.path.join(RV, "variant_comparison.csv"))
 S = pd.read_csv(os.path.join(RV, "validation_summary.csv"))
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.2))
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.4))
 labels = {"V1_factor_mean": "V1 expr direction", "V2_dose_weighted": "V2 dose-weighted",
-          "V3_grn_norm_signed": "V3 GRN signed", "V4_grn_mag_norm": "V4 GRN magnitude"}
+          "V3_grn_norm_signed": "V3 GRN signed", "V4_grn_mag_norm": "V4 GRN magnitude",
+          "MAIN": "Main prediction\n(pre-specified)"}
+variants = ["V1_factor_mean", "V2_dose_weighted", "V3_grn_norm_signed", "V4_grn_mag_norm", "MAIN"]
 w = 0.38
-x = np.arange(4)
+x = np.arange(len(variants))
 for i, ds in enumerate(["msc_screen", "adipo_screen"]):
     sub = R[R.dataset == ds]
-    vals = [sub[sub.variant == v].rho_vs_shift_directional.iloc[0] for v in labels]
-    ps = [sub[sub.variant == v].p_perm.iloc[0] for v in labels]
-    n95 = [sub[sub.variant == v].null_abs_rho_p95.iloc[0] for v in labels]
+    vals = []
+    for v in variants:
+        if v == "MAIN":
+            vals.append(float(S[S.dataset == ds].rho_signed_vs_shift.iloc[0]))
+        else:
+            vals.append(float(sub[sub.variant == v].rho_vs_shift_directional.iloc[0]))
     ax1.bar(x + (i - 0.5) * w, vals, w, label=f"{ds.replace('_screen','')}",
             color=["#1f77b4", "#ff7f0e"][i])
-    for xi, (v, pp, n) in enumerate(zip(vals, ps, n95)):
-        star = "**" if pp < 0.01 else ("*" if pp < 0.05 else ("+" if pp < 0.1 else ""))
+    for xi, v in zip(x, vals):
         ax1.text(xi + (i - 0.5) * w, v + (0.03 if v >= 0 else -0.06),
-                 f"{v:.2f}{star}", ha="center", fontsize=8)
-    ax1.axhline(n95[0], color="grey", ls="--", lw=0.8, alpha=0.7) if i == 0 else None
+                 f"{v:.3f}" if abs(v) < 0.01 else f"{v:.2f}",
+                 ha="center", fontsize=7)
 ax1.axhline(0, color="k", lw=0.6)
-ax1.axhspan(-0.52, 0.52, color="grey", alpha=0.08, label="random null 95%")
+n95_max = float(max(S.null_rho_signed_p95.max(), R.null_abs_rho_p95.max()))
+ax1.axhspan(-n95_max, n95_max, color="grey", alpha=0.08, label="random null 95% (max)")
 ax1.set_xticks(x)
-ax1.set_xticklabels(labels.values(), fontsize=9)
+ax1.set_xticklabels(labels.values(), fontsize=8)
 ax1.set_ylabel("Spearman rho vs pasta shift (directional)")
 ax1.legend(fontsize=8)
 ax1.set_title("(a) rejuvenation ranking validation", fontsize=10)
 
-# identity axis: predicted drift vs observed
-allp = pd.read_csv(os.path.join(RV, "all_predictions.csv"))
+# identity axis: audited predicted drift (script 55 rerun) vs expression-correlation readout
+cb = pd.read_csv(os.path.join(BASE, "results", "roux_scnym", "identity_axis_combos.csv"))
 for i, (ds, col) in enumerate([("msc_screen", "#1f77b4"), ("adipo_screen", "#ff7f0e")]):
-    d = allp[allp.dataset == ds]
-    ax2.scatter(d.drift_mag, d.identity_drift_aged, s=28, color=col, label=ds.replace("_screen", ""))
-    s = S[S.dataset == ds].rho_drift_vs_iddrift.iloc[0]
-    pp = S[S.dataset == ds].p_drift.iloc[0]
-    ax2.text(0.02, 0.95 - i * 0.09, f"rho={s:.2f} (p={pp:.3f})", transform=ax2.transAxes,
-             color=col, fontsize=9)
+    d = cb[cb.dataset == ds]
+    base = d[~d.combination.isin(["SOKM"])]
+    ax2.scatter(base.drift_mag, base.readout_expr, s=28, color=col,
+                label=ds.replace("_screen", ""))
+    sk = d[d.combination == "SOKM"]
+    ax2.scatter(sk.drift_mag, sk.readout_expr, s=55, color="crimson",
+                marker="D", edgecolors="k", linewidths=0.4, zorder=4,
+                label="SOKM" if i == 0 else None)
+    for _, r in sk.iterrows():
+        ax2.annotate("SOKM", (r.drift_mag, r.readout_expr), textcoords="offset points",
+                     xytext=(5, 3), fontsize=7, color="crimson")
+    rho, pp = spearmanr(d.drift_mag, d.readout_expr)
+    ax2.text(0.02, 0.95 - i * 0.09, f"{ds.replace('_screen','')}: rho={rho:.3f} (p={pp:.3f})",
+             transform=ax2.transAxes, color=col, fontsize=9)
 ax2.set_xlabel("predicted identity influence (GRN, raw)")
-ax2.set_ylabel("observed identity drift (1 - pearson to NT)")
+ax2.set_ylabel("observed identity drift\n(expression-correlation readout)")
 ax2.legend(fontsize=8)
-ax2.set_title("(b) identity axis", fontsize=10)
+ax2.set_title("(b) identity axis (audited, SOKM highlighted)", fontsize=10)
 plt.tight_layout()
 plt.savefig(os.path.join(OUT, "fig2_roux_validation.png"), dpi=300)
 plt.close()
 
 # ---- candidate table (4.4 deliverable, computational version) ----
+# reviewer round-2 P1-G: per-factor efficiency column + pool size for context
 pred = pd.read_csv(os.path.join(PS, "predictions.csv"))
 ez = controls[controls.control == "EZH2"][["type", "rejuvenation_frac"]].rename(
     columns={"rejuvenation_frac": "EZH2_frac"})
 t = pred.merge(ez, on="type", how="left")
 t["gain_vs_EZH2"] = (t.rejuvenation_frac / t.EZH2_frac).round(1)
-t = t[["type", "factors", "size", "rejuvenation_frac", "drift_frac", "dir_coupling",
+pool = pd.read_csv(os.path.join(BASE, "results", "modules_svz", "candidate_pool.csv"))
+t = t.merge(pool.groupby("type").size().rename("pool_size").reset_index(), on="type", how="left")
+t["rej_per_factor"] = (t.rejuvenation_raw / t["size"]).round(3)
+t = t[["type", "factors", "size", "pool_size", "rejuvenation_frac", "rejuvenation_raw",
+       "rej_per_factor", "drift_frac", "dir_coupling",
        "pred_conf", "young_conf_q05", "gain_vs_EZH2", "statement"]]
 t.to_csv(os.path.join(PS, "candidate_table.csv"), index=False)
-print(t[["type", "factors", "size", "rejuvenation_frac", "drift_frac", "dir_coupling", "gain_vs_EZH2"]].to_string(index=False))
+print(t[["type", "factors", "size", "pool_size", "rejuvenation_frac", "rej_per_factor",
+         "dir_coupling", "gain_vs_EZH2"]].to_string(index=False))
 print("FIGURES_TABLES_DONE")

@@ -1,0 +1,278 @@
+# Changelog
+
+Reconciles version-to-version number changes in the manuscript so that every
+reported figure has a single, traceable source in `results/`. The manuscript
+reports **only the numbers marked FINAL** below.
+
+## v3.6 (2026-12-04) — round-3 review fixes (finishing items R1–R4 + N5 + S1/S2 hardening)
+
+- R1 Fig1 legend/inset collision: per-panel legends replaced by one
+  deduplicated figure-level legend (top); inset boxes raised to zorder 10;
+  all seven insets fully readable; fig1 regenerated and synced to the
+  submission directory.
+- R2 Supplementary section letter duplication resolved: Section 2.8 scripts
+  entry renamed to "## I." (A–I now unique).
+- R3 title page internal revision-tracking note removed (submission draft
+  header only).
+- R4 duplicate fig4e_myo_msx1.png removed from the submission figures
+  directory (fig4 already contains panel e; source file retained in
+  results/figures).
+- N5 abstract trimmed to 240 words (limit 250; "designated next step" clause
+  removed).
+- S1 hardening: signal-selectivity check of the Section 2.8 exclusion added —
+  the 83 uncovered TFs' measured readouts are statistically indistinguishable
+  from the covered 109 (mean rejuvenation 0.29 vs 0.28, sd 0.23 vs 0.25;
+  identity drift 0.0055 vs 0.0058; 6.5% vs 10.2% above the covered p90),
+  so the exclusion did not systematically remove high-signal groups
+  (2.8, Methods, S1).
+- S2 hardening: permutation validity statement added — TF-label permutations
+  reassign predictions across groups while leaving readouts in place, so the
+  null preserves the readout structure and the structural CRA/CRI prediction
+  reuse; per-TF tie-free tests are the primary reference (Methods, S1).
+
+## v3.5 (2026-12-04) — round-2 review fixes (submission blockers B1–B5 + N1–N6)
+
+Blocking fixes:
+- B1 Fig1 insets: now lead with the Table-2 flagship per type (astrocyte
+  Bmp6+Ar+Bbc3+Bcl6b 0.98, neuroblast Ahr+Npm2 0.20, cycling Ahr+Mecom 0.34)
+  followed by the next coupling-ranked selected representatives; script 44
+  inset logic updated, Fig1 regenerated; Fig 1 legend and Table 2 caption
+  state the flagship-selection wording so figure/table/text agree.
+- B2 submission figures refreshed from results/figures (12/3–12/4 versions);
+  fig_pdx_validation.png copied as figures/fig5_pdx_validation.png.
+- B3 ref [11] corrected: Wang W, Wang Y, Lyu R, Grün D, Genome Biol.
+  2024;25(1):275, doi:10.1186/s13059-024-03418-0 (was "Deb S" bioRxiv).
+- B4 cover letter: internal Chinese notes removed; point 2 updated to the
+  executed Section 2.8 result (187 groups, both axes |ρ| ≤ 0.09).
+- B5 live-repo URL: bracketed placeholder added in manuscript Data
+  availability and cover letter; author/ORCID/email remain to be filled
+  (user action).
+
+Should-fix items:
+- N1/N6 coverage & degeneracy now reported: 187 of 326 groups (109 TFs) have
+  GRN coverage; 139 groups (83 TFs) excluded (no prediction possible —
+  conservative for a null claim). Forward-influence predictions strictly
+  positive for all 187 groups (no degenerate zeros); exact ties only from
+  structural CRA/CRI reuse of TF-level predictions (109 unique; per-TF tests
+  tie-free); skew median 2e-3 vs max 0.49 stated; added as caveat (v) in 2.8.
+- N2 Fig5 axes: log-scaled prediction axis, human-readable measured-readout
+  labels (script 66 rerun; outputs FINAL, primary numbers unchanged).
+- N3 2.5 truncated clause completed ("lane-pair ranges ... archived table").
+- N4 Msx1 baselines split per source (AdipoA 0.101, LungMyo 0.083).
+- N5 Abstract label corrected (~250 words, actual 247; within the 250 limit).
+
+## v3.4 (2026-12-04) — round-6 designated next step executed: factor-level back-validation (Section 2.8)
+
+New dataset and pipeline (new scripts, no prior output modified):
+- Data: Sengstack et al. PNAS 2026 single-TF Perturb-seq rejuvenation screen
+  (ref16), merged raw counts `exp3_merged_not_normalized.h5ad`
+  (36,514 cells × 36,601 genes); user-downloaded deposit file.
+- `63_pdx_prep.py`: guide-UMI assignment (top-1 UMI ≥ 2 and > runner-up; CRA/CRI
+  by UMI majority) → 22,838 cells, 326 TF×direction groups n ≥ 30 (192 TFs);
+  raw/log1p-CP10K pseudobulks; PD32 control arm (WT 4,348 + NT 1,182 = 5,530
+  cells × 11,083 genes) → NetID input h5ad.
+  Outputs: `results/sengstack_perturbseq/` (FINAL).
+- `64_pdx_readouts.py`: R_rej (Pearson per group; Spearman + age-up variants),
+  rejuvenation = −R_rej; identity drift = 1 − Pearson vs NT pseudobulk
+  (all-gene + HVG). NOTE: all guide+ groups share a global negative R_rej
+  shift (guide-load/stress component); cross-TF rank variation is the target
+  (Spearman shift-invariant). Output: `readouts.csv` (FINAL).
+- `65_pdx_ensemble.ps1` + `65b/65c/65d`: PD32 control-arm GRN, standard
+  palantir + NetID five-seed ensemble (seeds 11/101/1001/4242/987654),
+  consensus ≥ 3/5 → 5,737 edges, 114 perturbed TFs covered
+  (`results/netID_grn_pdx/PD32_control/edges_signed.csv`, FINAL);
+  modules: aging = 19 PD-up genes (developmental axis, not canonical
+  senescence — SERPINE1/MKI67 decline with PD), identity = control-arm HVG3000
+  reference state (no perturbation data; control-arm Leiden = proliferation
+  gradient, documented in `cluster_diagnostics.txt`); TF→module edges
+  (|ρ| ≥ 0.3 top-5, 7,097 edges).
+- `66_pdx_factor_validation.py`: 42-recipe propagation on the combined graph
+  (1,634 nodes); primary orientation = forward influence M[module, TF]
+  (42-literal M[TF, module] degenerate here: aging module genes are non-TFs,
+  identically-zero prediction); 14 tests (all/CRA/CRI/per-TF × both axes +
+  sensitivities), 5,000 TF-label permutations + BH.
+  Result: ALL NULL — rejuvenation ρ = −0.017 (p = 0.83, BH = 0.93; CRA −0.089,
+  CRI +0.052, per-TF −0.046); identity ρ = −0.014 (p = 0.86; CRA +0.076,
+  CRI −0.081, per-TF −0.035); every sensitivity inside its null
+  (|ρ| ≤ 0.06). The size-1 design excludes factor-level |ρ| ≳ 0.2–0.4.
+  Outputs: `results/sengstack_perturbseq/factor_validation.csv`,
+  `predicted_scores.csv`, `validation_summary.md`,
+  `results/figures/fig_pdx_validation.png` (FINAL).
+
+Manuscript v0.3 changes:
+- New Results Section 2.8 "Factor-level back-validation on a single-TF
+  Perturb-seq screen (size = 1)" + Figure 5 legend; Abstract sentence added;
+  Introduction, Discussion ("Testable predictions") and Limitations 5
+  "designated next step" statements fulfilled with the actual null results;
+  Methods paragraph +
+  Statistical analysis note; Data availability updated (scripts 01–66,
+  ref16 matrix).
+- Supplementary_Methods_S1: new Section F (scripts 63–66); header updated.
+
+## v3.3 (2026-12-03) — review round 6 (SCLS simulation) fixes
+
+Computational additions (new scripts, no prior output modified):
+- `61_partial_correlation_size.py` (M7/S2): conditional test of the size claim —
+  partial Spearman of predicted drift vs each readout controlling for size and
+  nested size-only vs size+drift rank regression (Freedman–Lane, 10,000 perms).
+  All six dataset×readout combos null (|partial ρ| ≤ 0.37, p ≥ 0.26; ΔR² p ≥ 0.26)
+  → "no information beyond size" is now formally supported.
+  Output: `results/roux_scnym/partial_correlation_size.csv` (FINAL).
+- `62_osk_topology_ageup.py` (M5/S3): OSK-topology vs measured in-vivo
+  rejuvenation recomputed under the non-circular age-up-only modules:
+  ρ = 0.447, Fisher-z CI −0.72 to 0.95 (vs 0.45 primary) → 2.5 negative robust
+  to module circularity.
+  Output: `results/pareto_svz_ageup/osk_topology_ageup_corr.csv` (FINAL).
+- Constraint-binding quantification (M3, from frontier files): the scNym
+  feasibility filter excludes 0 frontier members in every anchored type and
+  never changes the capacity-optimal candidate — stated in 2.2/Discussion.
+
+Figure fixes (regenerated):
+- Fig1 (script 44): x-axis relabeled to RAW propagated identity drift (symlog);
+  previous "frac of max" label was wrong (per-type denominators inconsistent:
+  pool max where nonzero, 1e-12 fallback where identity module unreachable —
+  pseudo-axes up to 1e12). EZH2/EZH2ref duplicates removed; OPC
+  "OSK_partial(Pou5f1+Sox2+Klf4+Myc)" merged into OSKM; legend "random envelope"
+  corrected to "random same-size control (one draw)"; top-candidate insets added.
+- Fig2 (script 44): panel (a) now includes the pre-specified main prediction
+  (ρ = 0.03 / −0.004); panel (b) regenerated from the audited table
+  (identity_axis_combos.csv): msc ρ = 0.559 (p = 0.030), adipo ρ = 0.272
+  (p = 0.326), SOKM highlighted (replaces stale 0.51/0.44 annotations).
+- Fig3 (script 58): repository script number removed from suptitle; per-panel
+  statistics moved inside axes (right-edge truncation fixed).
+- Fig4 (scripts 49e + 54f): panel (e) merged into fig4_sokm_validation.png;
+  "identity-safe" overclaim removed ("within null = no topological flag; not
+  evidence of safety"); rank table "of 15" now consistent with text.
+
+Manuscript text (docs/SCLS_submission/manuscript_scls.md, v0.2):
+- Title/abstract downgraded per M2: "no detectable ranking"; V1 adipo
+  expression-coupling marked exploratory (Holm-adjusted p = 0.068); 0–0.65
+  abstract headline removed (M8); "seven cell types" → "seven lineage/state
+  categories" throughout (C6).
+- M3: magnitude-proxy selection acknowledged as outcome-informed with a priori
+  capacity rationale; identity constraint reported as non-binding (0 exclusions);
+  dual-objective framing softened accordingly (2.2, Discussion, Table 1).
+- M4: representative-selection rule flagged as unvalidated heuristic; non-TF
+  pool members' propagation-model mismatch flagged (2.2, Limitations 6).
+- M5/S3 and M7/S2 results written into 2.3/2.5/2.7 and Methods audit description.
+- M6/S1: single-TF Perturb-seq rejuvenation screen cited (ref 16, PNAS 2026;
+  PubMed 41512022) + Kriukov et al. decoupling (ref 17); designated next step
+  in Discussion/Limitations 5.
+- M8: activation confound discussed and engaged with Asiabani activation-axis;
+  pseudoreplication stated explicitly (Limitations 3, 2.3, 2.5).
+- M9: Roux scNym self-clustered reference acknowledged (Methods, Limitations 7).
+- M10: "Granger-causal" removed; "velocity/pseudotime-oriented" (Intro, Table 1).
+- M12: Table 2 OPC drift marked seed-unstable (†).
+- C1: Supplementary Methods script 40 threshold corrected (PR-down < −0.25;
+  identity = type-vs-rest log2fc > 1.0) — matches Methods/2.1.
+- C2: n unified to 15 per tissue everywhere (data confirm all 15 subsets have
+  measured outcomes in both tissues; "fourteen"/"14–15" removed).
+- C3: all inline (scripts/NN) and results-path citations removed from the
+  main text; procedures point to Supplementary Methods S1 (updated to 01–62).
+- C4: restructured to SCLS order (Introduction → Results → Discussion →
+  Materials and methods → ...); Cell-Press headings removed ("Resource
+  availability"/"Method details"/"Quantification and statistical analysis").
+- C5: ref 4 year 2026, "stromal" added, GitHub repo noted; "manuscript only"
+  sentence replaced.
+- C8: Pasta citation completed (Adv Sci 2026;13(57):e76740); tAge citation
+  verified correct (Nature 2026;654(8117):173–188).
+- M11: Zenodo language aligned ("will be deposited upon acceptance"); cover
+  letter aligned to the same wording; author/ORCID/email/DOI remain user-side
+  placeholders.
+
+Supplementary Methods S1: script 40 description corrected; scripts 61–62 added;
+header updated to `01`–`62` with post-hoc provenance note.
+
+Cover letter: title/numbers synchronized with v0.2; single-author voice ("my"/"I").
+
+## v3.2 (2026-12-02) — review round 5 fixes
+
+- Supplementary Methods script 11 description corrected: metacell aggregation
+  (25 units) marked as attempted-and-abandoned (development-stage); retained
+  role = gene prefiltering (≥3% detection, min_counts = 10) + run manifest for
+  the cell-level NetID runs — now consistent with the Methods statement.
+- Supplementary Methods script 30 description corrected: Roux GRN inputs are
+  cell-level subsets (≤600 cells, fixed seed), not metacell matrices —
+  consistent with the manuscript-wide "cell-level data" framing.
+- Manuscript text unchanged (already correct); no numbering or data changes.
+
+## v3.1 (2026-12-02) — review round 4 fixes
+
+- Supplementary Methods S1 rewritten in English as procedural descriptions
+  (script-header compilation replaced); removed duplicated 49a–49e entries,
+  neutralized development-log wording, removed infrastructure notes, marked
+  development-stage utilities explicitly, noted skipped script numbers 33–39,
+  and annotated every script with the manuscript section/figure it supports.
+- Xu et al. reference DOI prefix corrected (Nat Aging s43587, verified resolvable).
+- Representative-selection clarification completed with real signed examples
+  (Microglia Alx3 +0.58, Nr1i2 +0.32; combination means +0.54 vs +0.68); removed
+  the contradictory "strongly negative" phrasing.
+- Table 2 Neuroblast row unified to 0.20 (Ahr + Npm2, the top-capacity selected
+  representative), consistent with the footnote and Sections 2.2/2.5.
+- Citation [1] removed from the abstract (SCLS style); references renumbered
+  (Ocampo=1, Roux=2; Setty/palantir=12 after first-mention citation added in the
+  GRN methods paragraph); reference list reordered to match.
+
+## v3 (2026-12-02) — submission packaging and review round 3
+
+- In-vivo rejuvenation-fraction narrative downgraded throughout (Abstract,
+  Introduction, Section 2.5, Discussion, cover letter): pooled estimates are
+  descriptive; lane-level ranges overlap broadly; the high-vs-zero distinction
+  is provisional at two lanes per condition. Animal pairing is not recoverable
+  from GEO metadata (MULTI-seq hashtags, 2–6 mice per lane) and would require
+  re-analysis of raw hashtag data.
+- Representative-selection rule clarified (coupling sign convention; rejuvenation
+  threshold non-discriminating in EZH2-referenced types; per-size minima are
+  within-frontier minima).
+- Palantir reference corrected (Nat Biotechnol 37(4):451–460, 2019).
+- Citations converted to SCLS numbered style ([n] by first appearance; references
+  reordered). Table 1 headers updated accordingly.
+- Abstract trimmed and labeled with actual word count (149 words).
+- Lane GSM7022375 disambiguated ("GEO series 3, lane 5"); Pasta scoring chain
+  (13 scored labels → 11 valid → 7 GRN types) stated explicitly.
+- Neuroblast selected-representative maximum unified to 0.20.
+- SCLS submission package generated in `docs/SCLS_submission/` (manuscript docx,
+  cover letter docx, Supplementary Methods S1 docx built from script headers
+  `01`–`60`, figures as separate files).
+
+## v2 (2026-12-02) — reviewer round 2 fixes
+
+- **Identity-axis correlations and Fisher joint evidence — FINAL source:**
+  `scripts/55_identity_axis_robustness.py` →
+  `results/roux_scnym/identity_axis_combos.csv` / `identity_axis_robustness.csv`
+  (msc ρ = 0.559 expr / 0.625 composition / 0.432 scNym; Fisher nominal p = 0.0026,
+  permutation empirical p = 0.008. adipo ρ = 0.272 / 0.229 / 0.386; nominal 0.259,
+  empirical 0.250).
+- **Why these differ from earlier drafts** (msc 0.506/0.604/0.318, Fisher 0.0103;
+  adipo 0.442/0.489, Fisher 0.0384): earlier values came from `scripts/46`, which
+  used (a) the predicted drift exported by the back-validation script `43`
+  (`results/roux_validation/all_predictions.csv`) rather than the drift recomputed
+  inside the audit (the two drift implementations differ slightly in the aging-module
+  gene-expression mean; script-55 vs script-43 drift correlate ρ = 0.89–0.91), and
+  (b) for adipo, only two readouts — the adipo composition readout did not exist
+  until `scripts/55b` reproduced the msc recipe (13b) locally. The script-55
+  recomputation supersedes both.
+- **Round-2 additions (2026-12-02):**
+  - `scripts/59_p0_round2_checks.py`: size-only trivial-predictor control
+    (`size_only_control.csv`, `size_only_fisher.csv`), OSK-topology ρ confidence
+    interval (`results/pareto_svz/osk_topology_ci.csv`), frontier-vs-representative
+    diagnostics (`results/pareto_svz/frontier_max_check.csv`), lane-stratified Pasta
+    (`results/svz_lane_stratified_pasta.csv`).
+  - `scripts/60_module_circularity.py`: aging-module circularity sensitivity
+    (old-up-only module, full 40→40b→41→42 rerun) → `results/modules_svz_ageup/`,
+    `results/pareto_svz_ageup/`.
+  - `scripts/44_figures_tables.py`: candidate table now carries `pool_size`,
+    `rejuvenation_raw`, `rej_per_factor`.
+  - `scripts/56_m1_osk_table.py`: column `frontier_max_capacity` renamed to
+    `selected_max_capacity` — it is the maximum over *selected representatives*
+    (direction-coupling-prioritized), not the Pareto-frontier maximum, which is
+    1.00 by construction in every type.
+- No changes to GRNs, modules, Pasta per-cell ages, scNym outputs, or optimization
+  outputs between v1 and v2 except the adipo composition readout added by 55b and
+  the drift recomputation inside 55; all other result files are unchanged and
+  remain the single source of truth.
+
+## v1 (2026-12-01) — superseded
+
+First submission draft. Identity-axis values as described above; all other
+sections identical to v2 except wording changes documented in the manuscript.

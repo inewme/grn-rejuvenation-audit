@@ -1,8 +1,7 @@
 # data are public but large; re-download per manifest scripts
-data/raw/
-data/myo_grn/*.h5ad
-data/roux_grn/*.h5ad
-data/metacells/*.h5ad
+data/
+tools/
+kaggle/
 *.h5ad
 *.h5
 *.rds
@@ -16,3 +15,29 @@ __pycache__/
 *.pyc
 .Rhistory
 .Rproj.user
+
+# run logs and debug artifacts (not analysis outputs)
+*.log
+results/*_log*.txt
+results/*_dump.txt
+results/debug_*.txt
+results/*_obscheck.txt
+results/*_check*.txt
+results/pareto_svz/run_log.txt
+results/sengstack_perturbseq/validation_log.txt
+results/gse176206_brief.txt
+
+# large intermediates (re-derivable from public data via prep scripts)
+results/sengstack_perturbseq/log_pseudobulk.csv
+results/sengstack_perturbseq/raw_pseudobulk.csv
+results/svz_cluster_markers.csv
+
+# third-party manuscript text and deposit metadata
+results/asiabani_manuscript.txt
+results/zenodo_asiabani*.json
+
+# alternative-journal internal drafts (not part of the public repository)
+docs/manuscript_msb.md
+docs/manuscript_nata.md
+docs/cover_letter_msb.md
+docs/cover_letter_nata.md

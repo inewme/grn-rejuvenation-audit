@@ -1,0 +1,15 @@
+label,h5ad,n_cells,n_meta,root
+Astrocyte_qNSC|old_control,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\metacells\Astrocyte_qNSC_old_control_cells.h5ad,299,299,GSM7022372_3-2:AAAGGGCAGCCATTCA-1
+Astrocyte_qNSC|old_svz_PR,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\metacells\Astrocyte_qNSC_old_svz_PR_cells.h5ad,122,122,GSM7022373_3-3:AACCATGCAACCAATC-1
+OPC|old_control,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\metacells\OPC_old_control_cells.h5ad,694,694,GSM7022372_3-2:AACACACGTGAGAACC-1
+OPC|old_svz_PR,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\metacells\OPC_old_svz_PR_cells.h5ad,424,424,GSM7022373_3-3:AAAGGGCTCTTGGTGA-1
+Oligodendrocyte|old_control,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\metacells\Oligodendrocyte_old_control_cells.h5ad,361,361,GSM7022372_3-2:AAATGGAAGAACTCCT-1
+Oligodendrocyte|old_svz_PR,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\metacells\Oligodendrocyte_old_svz_PR_cells.h5ad,231,231,GSM7022373_3-3:AAGATAGAGCGAACTG-1
+Microglia|old_control,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\metacells\Microglia_old_control_cells.h5ad,1653,1653,GSM7022372_3-2:AAACCCACAACTGATC-1
+Microglia|old_svz_PR,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\metacells\Microglia_old_svz_PR_cells.h5ad,1558,1558,GSM7022373_3-3:AACAAGACAGCTGAGA-1
+Neuroblast|old_control,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\metacells\Neuroblast_old_control_cells.h5ad,358,358,GSM7022372_3-2:AAACGAAGTCGCGTTG-1
+Neuroblast|old_svz_PR,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\metacells\Neuroblast_old_svz_PR_cells.h5ad,361,361,GSM7022373_3-3:AAAGAACGTCGATGCC-1
+Endothelial|old_control,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\metacells\Endothelial_old_control_cells.h5ad,927,927,GSM7022372_3-2:AAACCCATCTTTCTAG-1
+Endothelial|old_svz_PR,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\metacells\Endothelial_old_svz_PR_cells.h5ad,506,506,GSM7022373_3-3:AAAGGTACATGTGTCA-1
+Cycling|old_control,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\metacells\Cycling_old_control_cells.h5ad,167,167,GSM7022372_3-2:ACATCGACACGTCATA-1
+Cycling|old_svz_PR,D:\code\bioinformatics\yinguojiyintiaokongwangluo\data\metacells\Cycling_old_svz_PR_cells.h5ad,214,214,GSM7022376_3-6:CTGCCTACACTACGGC-1

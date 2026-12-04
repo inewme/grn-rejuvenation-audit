@@ -1,0 +1,16 @@
+perturbation groups: 326 (n>=30), TFs covered: 192
+note: R_rej has a global negative shift shared by all guide+ groups
+(CRA mean/CRI mean differ; cross-TF rank variation is the validation target)
+R_rej Pearson range: [-0.7008, 0.6275]
+identity_drift_all range: [0.0021, 0.0196]
+WT_PD32 vs NT_PERT: r_rej=0.763 (p=0), identity_drift=0.009
+
+             n  r_rej_pearson  p_pearson  r_rej_spearman  p_spearman  r_rej_ageup  p_ageup  identity_drift_all  identity_drift_hvg  rejuvenation_readout
+count  326.000        326.000    326.000         326.000     326.000      326.000  326.000             326.000             326.000               326.000
+mean    65.933         -0.282      0.007          -0.226       0.005       -0.054    0.028               0.006               0.011                 0.282
+std     27.738          0.242      0.059           0.152       0.057        0.662    0.085               0.003               0.005                 0.242
+min     30.000         -0.701      0.000          -0.521       0.000       -0.878    0.000               0.002               0.003                -0.628
+25%     44.000         -0.470      0.000          -0.339       0.000       -0.743    0.000               0.004               0.007                 0.123
+50%     60.000         -0.312      0.000          -0.240       0.000        0.246    0.001               0.005               0.010                 0.312
+75%     83.000         -0.123      0.000          -0.131       0.000        0.573    0.013               0.007               0.013                 0.470
+max    197.000          0.628      0.933           0.349       0.945        0.905    0.705               0.020               0.039                 0.701

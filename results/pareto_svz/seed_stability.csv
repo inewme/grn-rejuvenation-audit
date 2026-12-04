@@ -1,4 +1,6 @@
 type,n_seeds,rej_rho_pairwise_mean,rej_rho_pairwise_min,drf_rho_pairwise_mean,drf_rho_pairwise_min,frontier_jaccard_mean,frontier_jaccard_min,top_candidate,top_candidate_agreement
+Astrocyte_qNSC,5,1.0,1.0,0.994,0.987,0.971,0.952,"Ar, Bbc3, Bcl6b, Epor",1.0
+OPC,5,0.903,0.874,0.098,-0.062,0.003,0.0,"Polr2k, Ankra2, Clock, Foxo1",1.0
 Oligodendrocyte,5,0.997,0.994,0.995,0.993,0.633,0.429,"Eya4, Per3, Bcl6b, Btbd11",1.0
 Microglia,5,1.0,1.0,,,1.0,1.0,"Foxq1, Hoxb1, Il17a, Irf6",1.0
 Neuroblast,5,1.0,1.0,,,1.0,1.0,"Foxc2, Nfatc2, Npm2, Nr1i2",1.0

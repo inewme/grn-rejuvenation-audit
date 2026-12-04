@@ -1,0 +1,21 @@
+control arm: 5530 cells x 11083 genes; arms: {'WT': 4348, 'NT': 1182}
+identity module = HVG3000 of control arm: 3000 genes
+leiden_0.6 cluster x arm:
+arm       NT    WT
+cluster           
+0        253  1116
+1        144   469
+2          0   426
+3         33   126
+4        122   343
+5         63   149
+6        247   718
+7        151   600
+8        144   354
+9         25    47
+largest cluster 0 (1369 cells) top genes: ['MT2A' 'VIM' 'ACTB' 'GAPDH' 'MT-CO1' 'ACTG1' 'EEF1A1' 'TMSB10' 'LGALS1'
+ 'RPL41'] -> proliferation gradient, not a dominant identity cluster (documented; HVG-based identity module used instead)
+aging module (lfc_age>0.5): 19 genes: ['IGFBP2', 'SFRP1', 'ALDH1A1', 'PAPPA', 'ASS1', 'LOXL4', 'SERPING1', 'IGFBP6', 'RGCC', 'GAS6', 'ARRDC4', 'MT1X', 'CCL2', 'HSPB6', 'COX7A1', 'TGM2', 'TIMP3', 'FBLN1', 'L1CAM']
+modules.csv saved: identity=2981, aging_driver=19
+edge computation: 114 TF columns x 3000 module genes over 5530 cells
+module_tf_edges.csv saved: 7097 edges, 51 regulators, aging edges=67, identity edges=7030
