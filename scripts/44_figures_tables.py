@@ -93,7 +93,7 @@ for ax, ty in zip(axes, types):
     ax.tick_params(axis="x", labelsize=9.5)
     ax.set_title(ty, fontsize=12)
     ax.set_xlabel("predicted identity drift (raw)", fontsize=11.5)
-    ax.set_ylabel("rejuvenation capacity (frac of max)", fontsize=11.5)
+    ax.set_ylabel("rejuvenation capacity\n(frac of max)", fontsize=10.5)
     handles, labels = ax.get_legend_handles_labels()
     for h, l in zip(handles, labels):
         if l not in seen_leg:
