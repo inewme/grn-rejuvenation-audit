@@ -191,7 +191,7 @@ The author thanks the open-data and open-source communities. This work received 
 
 **Table 2. Representative frontier candidate per cell type (full table with all frontier members, per-factor functional classes, per-factor efficiency and pool size in the archived candidate table).**
 
-| Cell type | Combination | Size | Rejuvenation (fraction of max) | Score/factor | Predicted drift (fraction of type maximum) | Factor functional classes | Modulator precedents |
+| Cell type | Combination | Size | Rejuv. (frac. of max) | Score/factor | Drift (frac. of type max) | Functional classes | Modulator precedents |
 |---|---|---|---|---|---|---|---|
 | Astrocyte/qNSC | Bmp6 + Ar + Bbc3 + Bcl6b | 4 | 0.98 | 0.53 | 0.41 | signaling ligand, nuclear-receptor TF, apoptosis regulator, POZ–ZF TF | 4/4 (incl. recombinant BMP6) |
 | OPC | Mnt + Nupr1 + Zfp384 + Calcoco1 | 4 | 1.00 | 1.75 | 0.06*† | bHLH–Zip TF, TF cofactor, C2H2-ZF TF, autophagy receptor | 1/4 |

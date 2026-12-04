@@ -36,9 +36,13 @@ pred_all = pd.read_csv(os.path.join(PS, "predictions.csv"))
 # three panels; use one deduplicated figure-level legend below the grid and
 # raise the inset z-order so it stays fully readable.
 import matplotlib.ticker as mticker
-# Round-3 readability: 13in canvas (print-scaled), pruned symlog ticks
-fig, axes = plt.subplots(2, 4, figsize=(13, 6.7))
-axes = axes.ravel()
+# Round-3 readability: 13in canvas (print-scaled), pruned symlog ticks.
+# Round-4 layout: 3+3+1 grid (bottom row: Cycling centered), larger panels.
+fig = plt.figure(figsize=(13, 9.9))
+gs = fig.add_gridspec(3, 3, hspace=0.45, wspace=0.32)
+axes = [fig.add_subplot(gs[0, j]) for j in range(3)]
+axes += [fig.add_subplot(gs[1, j]) for j in range(3)]
+axes.append(fig.add_subplot(gs[2, 1]))
 leg_handles, leg_labels = [], []
 seen_leg = set()
 for ax, ty in zip(axes, types):
@@ -113,7 +117,7 @@ for ax, ty in zip(axes, types):
         ax.text(0.98, 0.985, txt, transform=ax.transAxes, ha="right", va="top",
                 fontsize=8.5, zorder=10,
                 bbox=dict(boxstyle="round", fc="white", ec="0.7", alpha=1.0))
-axes[-1].set_visible(False)
+axes[-1].set_visible(True)
 fig.legend(leg_handles, leg_labels, loc="upper center", ncol=5, fontsize=11,
            frameon=False, bbox_to_anchor=(0.5, 1.0))
 plt.tight_layout(rect=[0, 0, 1, 0.945])
