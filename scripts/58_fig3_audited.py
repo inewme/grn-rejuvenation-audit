@@ -40,8 +40,11 @@ for i, ds in enumerate(["msc_screen", "adipo_screen"]):
             yr = ax.get_ylim()
             near_right = r.drift_mag > xr[0] + 0.75 * (xr[1] - xr[0])
             near_top = r[f"readout_{k}"] > yr[0] + 0.8 * (yr[1] - yr[0])
-            # snug diagonal placement toward panel interior (~10pt gap)
-            if near_right and near_top:
+            # snug diagonal placement toward panel interior (~10pt gap);
+            # adipo/comp panel: user-requested upper-right placement (clear area)
+            if ds == "adipo_screen" and k == "comp":
+                dx, dy, ha, va = 9, 9, "left", "bottom"
+            elif near_right and near_top:
                 dx, dy, ha, va = -11, -11, "right", "top"
             elif near_right:
                 dx, dy, ha, va = -11, 0, "right", "center"
