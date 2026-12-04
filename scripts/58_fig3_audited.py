@@ -40,13 +40,18 @@ for i, ds in enumerate(["msc_screen", "adipo_screen"]):
             yr = ax.get_ylim()
             near_right = r.drift_mag > xr[0] + 0.75 * (xr[1] - xr[0])
             near_top = r[f"readout_{k}"] > yr[0] + 0.8 * (yr[1] - yr[0])
+            # snug diagonal placement toward panel interior (~10pt gap)
+            if near_right and near_top:
+                dx, dy, ha, va = -11, -11, "right", "top"
+            elif near_right:
+                dx, dy, ha, va = -11, 0, "right", "center"
+            elif near_top:
+                dx, dy, ha, va = 0, -11, "center", "top"
+            else:
+                dx, dy, ha, va = 7, 4, "left", "bottom"
             ax.annotate("SOKM", (r.drift_mag, r[f"readout_{k}"]),
-                        textcoords="offset points",
-                        xytext=(-34, 4 if not near_top else -13) if near_right
-                        else ((6, -13) if near_top else (6, 4)),
-                        ha="right" if near_right else "left",
-                        va="top" if near_top else "bottom",
-                        fontsize=9.5, color="crimson")
+                        textcoords="offset points", xytext=(dx, dy),
+                        ha=ha, va=va, fontsize=9.5, color="crimson")
         oskm = [c for c in d.combination if c in ("OSK", "OSKM")]
         for c in oskm:
             r = d[d.combination == c].iloc[0]

@@ -183,12 +183,16 @@ for i, (ds, col) in enumerate([("msc_screen", "#1f77b4"), ("adipo_screen", "#ff7
         yr = ax2.get_ylim()
         near_right = r.drift_mag > xr[0] + 0.75 * (xr[1] - xr[0])
         near_top = r.readout_expr > yr[0] + 0.8 * (yr[1] - yr[0])
+        if near_right and near_top:
+            dx, dy, ha, va = -11, -11, "right", "top"
+        elif near_right:
+            dx, dy, ha, va = -11, 0, "right", "center"
+        elif near_top:
+            dx, dy, ha, va = 0, -11, "center", "top"
+        else:
+            dx, dy, ha, va = 6, 3, "left", "bottom"
         ax2.annotate("SOKM", (r.drift_mag, r.readout_expr), textcoords="offset points",
-                     xytext=(-34, 3 if not near_top else -14) if near_right
-                     else ((5, -14) if near_top else (5, 3)),
-                     ha="right" if near_right else "left",
-                     va="top" if near_top else "bottom",
-                     fontsize=8.5, color="crimson")
+                     xytext=(dx, dy), ha=ha, va=va, fontsize=8.5, color="crimson")
     rho, pp = spearmanr(d.drift_mag, d.readout_expr)
     ax2.annotate(f"{ds.replace('_screen','')}: rho={rho:.3f} (p={pp:.3f})",
                  xy=(0.02, -0.16 - i * 0.085), xycoords="axes fraction",
