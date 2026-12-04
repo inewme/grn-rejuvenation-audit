@@ -34,7 +34,7 @@ for i, ds in enumerate(["msc_screen", "adipo_screen"]):
         for _, r in d[d.combination == "SOKM"].iterrows():
             ax.annotate("SOKM", (r.drift_mag, r[f"readout_{k}"]),
                         textcoords="offset points", xytext=(6, 4), fontsize=9.5, color="crimson")
-        oskm = [c for c in d.combination if ("O" in c or "S" in c) and c != "SOKM"]
+        oskm = [c for c in d.combination if c in ("OSK", "OSKM")]
         for c in oskm:
             r = d[d.combination == c].iloc[0]
             ax.annotate(c, (r.drift_mag, r[f"readout_{k}"]),
@@ -47,7 +47,7 @@ for i, ds in enumerate(["msc_screen", "adipo_screen"]):
         ax.set_title(label, fontsize=10.5)
         ax.set_xlabel("Framework predicted identity drift", fontsize=9.5)
         ax.set_ylabel(label, fontsize=9.5)
-        ax.tick_params(labelsize=9); ax.tick_params(labelsize=7)
+        ax.tick_params(labelsize=9.5)
     fish_txt = (f"Fisher nominal p = {row.fisher_p_nominal:.4f} | "
                 f"permutation-calibrated empirical p = {row.fisher_p_empirical:.3f}")
     axes[i, 0].annotate(fish_txt, xy=(0.02, -0.26), xycoords="axes fraction",

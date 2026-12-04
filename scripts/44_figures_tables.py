@@ -35,6 +35,8 @@ pred_all = pd.read_csv(os.path.join(PS, "predictions.csv"))
 # Round-2 R1: per-panel legends collided with the bottom-right inset boxes in
 # three panels; use one deduplicated figure-level legend below the grid and
 # raise the inset z-order so it stays fully readable.
+import matplotlib.ticker as mticker
+# Round-3 readability: 13in canvas (print-scaled), pruned symlog ticks
 fig, axes = plt.subplots(2, 4, figsize=(13, 6.7))
 axes = axes.ravel()
 leg_handles, leg_labels = [], []
@@ -71,7 +73,20 @@ for ax, ty in zip(axes, types):
         ax.scatter(cc.drift_raw, cc.rejuvenation_frac, marker=m, s=70, color=col,
                    zorder=4, label=lb)
     ax.set_xscale("symlog", linthresh=1e-6)
+    ax.xaxis.set_minor_locator(mticker.NullLocator())
+    fig.canvas.draw()
+    lo, hi = ax.get_xlim()
+    kmax = int(np.floor(np.log10(max(hi, 1e-6))))
+    kmin = -5 if lo >= -1e-6 else -6  # skip sub-linthresh ticks (they sit on 0)
+    pos = [10.0 ** k for k in range(kmin, kmax + 1) if 10.0 ** k <= hi]
+    neg = [-(10.0 ** k) for k in range(kmin, kmax + 1) if -(10.0 ** k) >= lo]
+    if len(pos) > 4:
+        pos = sorted(pos[::-2])
+    if len(neg) > 4:
+        neg = neg[::2]
+    ax.xaxis.set_major_locator(mticker.FixedLocator(sorted([0.0] + pos + neg)))
     ax.tick_params(labelsize=11)
+    ax.tick_params(axis="x", labelsize=9.5)
     ax.set_title(ty, fontsize=12)
     ax.set_xlabel("predicted identity drift (raw)", fontsize=11.5)
     ax.set_ylabel("rejuvenation capacity (frac of max)", fontsize=11.5)
@@ -84,17 +99,20 @@ for ax, ty in zip(axes, types):
     # inset: Table-2 flagship representative (highest-capacity member of the
     # per-type selected set) first, then the next coupling-ranked selected
     # representatives -- keeps figure, Table 2 and text mutually consistent
-    # (review round-2 B1).
+    # (review round-2 B1). Round-3: reserve a data-free strip above y=1.0
+    # (ylim headroom) and anchor the opaque box there, so no marker can ever
+    # be covered (data-free placement, replaces the failed quadrant scoring).
     sel = pred_all[pred_all.type == ty].head(5)
     if len(sel):
+        ax.set_ylim(-0.02, 1.5)
         flag = sel.rejuvenation_frac.idxmax()
         others = [i for i in sel.index if i != flag][:2]
         lines = [f"{sel.loc[i].factors} ({sel.loc[i].rejuvenation_frac:.2f})"
                  for i in [flag] + others]
         txt = "selected representatives:\n" + "\n".join(lines)
-        ax.text(0.98, 0.02, txt, transform=ax.transAxes, ha="right", va="bottom",
+        ax.text(0.98, 0.985, txt, transform=ax.transAxes, ha="right", va="top",
                 fontsize=8.5, zorder=10,
-                bbox=dict(boxstyle="round", fc="white", ec="0.7", alpha=0.9))
+                bbox=dict(boxstyle="round", fc="white", ec="0.7", alpha=1.0))
 axes[-1].set_visible(False)
 fig.legend(leg_handles, leg_labels, loc="upper center", ncol=5, fontsize=11,
            frameon=False, bbox_to_anchor=(0.5, 1.0))
@@ -135,7 +153,7 @@ ax1.axhline(0, color="k", lw=0.6)
 n95_max = float(max(S.null_rho_signed_p95.max(), R.null_abs_rho_p95.max()))
 ax1.axhspan(-n95_max, n95_max, color="grey", alpha=0.08, label="random null 95% (max)")
 ax1.set_xticks(x)
-ax1.set_xticklabels(labels.values(), fontsize=9)
+ax1.set_xticklabels(labels.values(), fontsize=9, rotation=25, ha="right")
 ax1.set_ylabel("Spearman rho vs pasta shift (directional)", fontsize=10)
 ax1.tick_params(labelsize=9.5)
 ax1.legend(fontsize=9)
@@ -156,7 +174,7 @@ for i, (ds, col) in enumerate([("msc_screen", "#1f77b4"), ("adipo_screen", "#ff7
         ax2.annotate("SOKM", (r.drift_mag, r.readout_expr), textcoords="offset points",
                      xytext=(5, 3), fontsize=8.5, color="crimson")
     rho, pp = spearmanr(d.drift_mag, d.readout_expr)
-    ax2.text(0.02, 0.95 - i * 0.09, f"{ds.replace('_screen','')}: rho={rho:.3f} (p={pp:.3f})",
+    ax2.text(0.02, 0.90 - i * 0.09, f"{ds.replace('_screen','')}: rho={rho:.3f} (p={pp:.3f})",
              transform=ax2.transAxes, color=col, fontsize=9.5)
 ax2.set_xlabel("predicted identity influence (GRN, raw)", fontsize=10)
 ax2.set_ylabel("observed identity drift\n(expression-correlation readout)", fontsize=10)
