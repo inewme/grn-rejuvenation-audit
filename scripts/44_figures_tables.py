@@ -156,11 +156,14 @@ for i, ds in enumerate(["msc_screen", "adipo_screen"]):
                  ha="center", fontsize=8.5)
 ax1.axhline(0, color="k", lw=0.6)
 n95_max = float(max(S.null_rho_signed_p95.max(), R.null_abs_rho_p95.max()))
-ax1.axhspan(-n95_max, n95_max, color="grey", alpha=0.08, label="random null 95% (max)")
+ax1.axhspan(-n95_max, n95_max, color="grey", alpha=0.08)
+ax1.text(0.98, 0.56, "random null 95% (max)", transform=ax1.transAxes,
+         ha="right", va="top", fontsize=8, color="0.35")
 ax1.set_xticks(x)
 ax1.set_xticklabels(labels.values(), fontsize=9, rotation=25, ha="right")
 ax1.set_ylabel("Spearman rho vs pasta shift (directional)", fontsize=10)
 ax1.tick_params(labelsize=9.5)
+ax1.set_ylim(-0.55, 0.75)  # headroom below bars so the lower-right legend never covers value labels
 ax1.legend(fontsize=8.5, loc="lower right", framealpha=0.95)
 ax1.set_title("(a) rejuvenation ranking validation", fontsize=11)
 
