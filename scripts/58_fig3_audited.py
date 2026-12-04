@@ -22,13 +22,13 @@ READS = [("expr", "Expression-correlation drift"),
          ("scnym", "scNym confidence drift")]
 ROW_TITLE = {"msc_screen": "msc_screen", "adipo_screen": "adipo_screen"}
 
-# Round-4 layout: 3 rows (readouts) x 2 columns (tissues) so each panel is
-# ~1.5x larger at fixed 6.5in page width (area ~2.25x)
-fig, axes = plt.subplots(3, 2, figsize=(11, 15.5))
-for j, ds in enumerate(["msc_screen", "adipo_screen"]):
+# Round-4 layout: back to 2 rows (tissues) x 3 columns (readouts), evenly
+# spaced per user preference (3 per row)
+fig, axes = plt.subplots(2, 3, figsize=(13, 8.5))
+for i, ds in enumerate(["msc_screen", "adipo_screen"]):
     d = cb[cb.dataset == ds]
     row = ag[ag.dataset == ds].iloc[0]
-    for i, (k, label) in enumerate(READS):
+    for j, (k, label) in enumerate(READS):
         ax = axes[i, j]
         colors = np.where(d.combination == "SOKM", "crimson", "steelblue")
         ax.scatter(d.drift_mag, d[f"readout_{k}"], c=colors, s=42, alpha=0.85, edgecolors="k", linewidths=0.4)
@@ -46,19 +46,19 @@ for j, ds in enumerate(["msc_screen", "adipo_screen"]):
         ax.text(0.03, 0.97, f"rho = {rk:.3f}\np = {pk:.3f}", transform=ax.transAxes,
                 ha="left", va="top", fontsize=9.5,
                 bbox=dict(boxstyle="round", fc="white", ec="0.6", alpha=0.85))
-        ax.set_title(label, fontsize=11)
-        ax.set_xlabel("Framework predicted identity drift", fontsize=10)
-        ax.set_ylabel(label, fontsize=10)
+        ax.set_title(label, fontsize=10.5)
+        ax.set_xlabel("Framework predicted identity drift", fontsize=9.5)
+        ax.set_ylabel(label, fontsize=9.5)
         ax.tick_params(labelsize=9.5)
-    fish_txt = (f"Fisher nominal p = {row.fisher_p_nominal:.4f}\n"
+    fish_txt = (f"Fisher nominal p = {row.fisher_p_nominal:.4f} | "
                 f"permutation-calibrated empirical p = {row.fisher_p_empirical:.3f}")
-    axes[2, j].annotate(fish_txt, xy=(0.02, -0.20), xycoords="axes fraction",
-                        fontsize=10, fontweight="bold", va="top")
-    axes[0, j].text(0.5, 1.18, ROW_TITLE[ds], transform=axes[0, j].transAxes,
-                    ha="center", fontsize=13, fontweight="bold")
+    axes[i, 0].annotate(fish_txt, xy=(0.02, -0.26), xycoords="axes fraction",
+                        fontsize=10.5, fontweight="bold")
+    axes[i, 1].text(0.5, 1.12, ROW_TITLE[ds], transform=axes[i, 1].transAxes,
+                    ha="center", fontsize=12, fontweight="bold")
 
-fig.suptitle("Identity-axis evidence and its audit", fontsize=14, fontweight="bold")
-fig.tight_layout(rect=[0, 0.03, 1, 0.955])
+fig.suptitle("Identity-axis evidence and its audit", fontsize=13, fontweight="bold")
+fig.tight_layout(rect=[0, 0.06, 1, 0.96])
 out = os.path.join(BASE, "results", "figures", "fig3_identity_evidence.png")
 fig.savefig(out, dpi=200)
 print("saved:", out, flush=True)

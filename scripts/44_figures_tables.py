@@ -108,15 +108,16 @@ for ax, ty in zip(axes, types):
     # be covered (data-free placement, replaces the failed quadrant scoring).
     sel = pred_all[pred_all.type == ty].head(5)
     if len(sel):
-        ax.set_ylim(-0.02, 1.5)
+        ax.set_ylim(-0.02, 1.95)
+        ax.set_yticks([0.0, 0.25, 0.5, 0.75, 1.0])
         flag = sel.rejuvenation_frac.idxmax()
         others = [i for i in sel.index if i != flag][:2]
         lines = [f"{sel.loc[i].factors} ({sel.loc[i].rejuvenation_frac:.2f})"
                  for i in [flag] + others]
         txt = "selected representatives:\n" + "\n".join(lines)
-        ax.text(0.98, 0.985, txt, transform=ax.transAxes, ha="right", va="top",
-                fontsize=8.5, zorder=10,
-                bbox=dict(boxstyle="round", fc="white", ec="0.7", alpha=1.0))
+        ax.text(0.98, 0.995, txt, transform=ax.transAxes, ha="right", va="top",
+                fontsize=8, zorder=10,
+                bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="0.7", alpha=1.0))
 axes[-1].set_visible(True)
 fig.legend(leg_handles, leg_labels, loc="upper center", ncol=5, fontsize=11,
            frameon=False, bbox_to_anchor=(0.5, 1.0))
@@ -160,7 +161,7 @@ ax1.set_xticks(x)
 ax1.set_xticklabels(labels.values(), fontsize=9, rotation=25, ha="right")
 ax1.set_ylabel("Spearman rho vs pasta shift (directional)", fontsize=10)
 ax1.tick_params(labelsize=9.5)
-ax1.legend(fontsize=9)
+ax1.legend(fontsize=8.5, loc="lower right", framealpha=0.95)
 ax1.set_title("(a) rejuvenation ranking validation", fontsize=11)
 
 # identity axis: audited predicted drift (script 55 rerun) vs expression-correlation readout
@@ -178,8 +179,9 @@ for i, (ds, col) in enumerate([("msc_screen", "#1f77b4"), ("adipo_screen", "#ff7
         ax2.annotate("SOKM", (r.drift_mag, r.readout_expr), textcoords="offset points",
                      xytext=(5, 3), fontsize=8.5, color="crimson")
     rho, pp = spearmanr(d.drift_mag, d.readout_expr)
-    ax2.text(0.02, 0.90 - i * 0.09, f"{ds.replace('_screen','')}: rho={rho:.3f} (p={pp:.3f})",
-             transform=ax2.transAxes, color=col, fontsize=9.5)
+    ax2.annotate(f"{ds.replace('_screen','')}: rho={rho:.3f} (p={pp:.3f})",
+                 xy=(0.02, -0.16 - i * 0.085), xycoords="axes fraction",
+                 color=col, fontsize=9.5, va="top")
 ax2.set_xlabel("predicted identity influence (GRN, raw)", fontsize=10)
 ax2.set_ylabel("observed identity drift\n(expression-correlation readout)", fontsize=10)
 ax2.tick_params(labelsize=9.5)
