@@ -43,7 +43,7 @@ for i, ds in enumerate(["msc_screen", "adipo_screen"]):
             # snug diagonal placement toward panel interior (~10pt gap);
             # adipo/comp panel: user-requested upper-right placement (clear area)
             if ds == "adipo_screen" and k == "comp":
-                dx, dy, ha, va = 0, 10, "center", "bottom"
+                dx, dy, ha, va = -2, 10, "center", "bottom"
             elif near_right and near_top:
                 dx, dy, ha, va = -11, -11, "right", "top"
             elif near_right:
