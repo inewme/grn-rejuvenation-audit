@@ -22,9 +22,11 @@ READS = [("expr", "Expression-correlation drift"),
          ("scnym", "scNym confidence drift")]
 ROW_TITLE = {"msc_screen": "msc_screen", "adipo_screen": "adipo_screen"}
 
-# Round-4 layout: back to 2 rows (tissues) x 3 columns (readouts), evenly
-# spaced per user preference (3 per row)
-fig, axes = plt.subplots(2, 3, figsize=(13, 8.5))
+# Round-4 layout: 2 rows (tissues) x 3 columns (readouts); wide flat panels
+# (manual margins so axes fill their slots, per user request)
+fig, axes = plt.subplots(2, 3, figsize=(14, 7.6))
+fig.subplots_adjust(left=0.055, right=0.995, bottom=0.11, top=0.87,
+                    wspace=0.30, hspace=0.52)
 for i, ds in enumerate(["msc_screen", "adipo_screen"]):
     d = cb[cb.dataset == ds]
     row = ag[ag.dataset == ds].iloc[0]
@@ -34,8 +36,13 @@ for i, ds in enumerate(["msc_screen", "adipo_screen"]):
         ax.scatter(d.drift_mag, d[f"readout_{k}"], c=colors, s=42, alpha=0.85, edgecolors="k", linewidths=0.4)
         rk, pk = spearmanr(d.drift_mag, d[f"readout_{k}"])
         for _, r in d[d.combination == "SOKM"].iterrows():
+            xr = ax.get_xlim()
+            near_right = r.drift_mag > xr[0] + 0.75 * (xr[1] - xr[0])
             ax.annotate("SOKM", (r.drift_mag, r[f"readout_{k}"]),
-                        textcoords="offset points", xytext=(6, 4), fontsize=9.5, color="crimson")
+                        textcoords="offset points",
+                        xytext=(-34, 4) if near_right else (6, 4),
+                        ha="right" if near_right else "left",
+                        fontsize=9.5, color="crimson")
         oskm = [c for c in d.combination if c in ("OSK", "OSKM")]
         for c in oskm:
             r = d[d.combination == c].iloc[0]
@@ -58,7 +65,6 @@ for i, ds in enumerate(["msc_screen", "adipo_screen"]):
                     ha="center", fontsize=12, fontweight="bold")
 
 fig.suptitle("Identity-axis evidence and its audit", fontsize=13, fontweight="bold")
-fig.tight_layout(rect=[0, 0.06, 1, 0.96])
 out = os.path.join(BASE, "results", "figures", "fig3_identity_evidence.png")
 fig.savefig(out, dpi=200)
 print("saved:", out, flush=True)
