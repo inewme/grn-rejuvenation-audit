@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """66_pdx_factor_validation.py: factor-level back-validation statistics
 (SCLS round-6 M6/S1/Limitations-5; Sengstack PNAS 2026 Perturb-seq, ref16).
 
@@ -200,12 +200,12 @@ for ax, (pc, rc, t1, t2) in zip(axes, [
         ax.scatter(dd[pc], dd[rc], s=22, alpha=0.8, color=col, label=d_)
     st = S[S.test == t2].iloc[0]
     ax.set_title(f"{t1}: rho={st.rho:.3f}, p_emp={st.p_emp:.3f} (n={st.n}, BH={st.p_bh:.3f})",
-                 fontsize=10)
+                 fontsize=11)
     ax.set_xlabel("predicted (forward influence M[module, TF], log scale)")
     ax.set_xscale("log")
     ax.set_ylabel("measured rejuvenation (-R_rej)" if "rej" in rc
                   else "measured identity drift (1 - Pearson vs NT)")
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=9.5)
 plt.tight_layout()
 plt.savefig(os.path.join(FIG, "fig_pdx_validation.png"), dpi=300)
 plt.close()
@@ -259,3 +259,4 @@ with open(os.path.join(RES, "validation_log.txt"), "w", encoding="utf-8") as f:
     f.write("\n".join(log_lines))
 print("\n".join(md[:16]), flush=True)
 print("PDX_FACTOR_VALIDATION_DONE", flush=True)
+

@@ -1,4 +1,4 @@
-# 49e_fig4_sokm.py: Figure 4 -- out-of-sample identity-axis replication on the
+﻿# 49e_fig4_sokm.py: Figure 4 -- out-of-sample identity-axis replication on the
 # independent SOKM timecourse experiments (GSE176206 msc_sokm/adipo_sokm).
 # Panels: (a) group-level identity drift bars per tissue;
 #         (b) trajectory: per-cell drift + pasta along velocity pseudotime bins;
@@ -52,9 +52,9 @@ for i, (name, sub) in enumerate(T.groupby("tissue", sort=False)):
         cols.append("#c0392b" if r.group.endswith("induced") else "#95a5a6")
 ax.bar(range(len(vals)), vals, color=cols)
 ax.set_xticks(range(len(vals)))
-ax.set_xticklabels(xt, rotation=45, ha="right", fontsize=7)
+ax.set_xticklabels(xt, rotation=45, ha="right", fontsize=8.5)
 ax.set_ylabel("pseudobulk identity drift\nvs same-age baseline")
-ax.set_title("(a) SOKM induction identity displacement", fontsize=10)
+ax.set_title("(a) SOKM induction identity displacement", fontsize=11)
 ax.axhline(np.mean([v for v, c in zip(vals, cols) if c == "#95a5a6"]), ls="--", c="k", lw=0.8)
 
 # (b,c) trajectories
@@ -67,7 +67,7 @@ for k, name in enumerate(["msc_sokm", "adipo_sokm"]):
     ax.set_xlabel("velocity pseudotime (induced cells)")
     ax.set_ylabel("identity drift", color="#c0392b")
     ax2.set_ylabel("Pasta age", color="#2471a3")
-    ax.set_title(f"({'bc'[k]}) {name}: transient suppression along trajectory", fontsize=10)
+    ax.set_title(f"({'bc'[k]}) {name}: transient suppression along trajectory", fontsize=11)
 
 # (d) framework prediction ranks
 ax = axes[1, 1]
@@ -79,7 +79,7 @@ for _, r in tbl.iterrows():
     rows.append([r.dataset, f"{r.pred_drift:.2f}", f"{int(r.rank_drift)}", str(int(r.n_combos))])
 tab = ax.table(cellText=rows[1:], colLabels=rows[0], loc="center", cellLoc="center")
 tab.auto_set_font_size(False); tab.set_fontsize(9); tab.scale(1, 1.4)
-ax.set_title("(d) framework SOKM identity-cost prediction\n(from screen GRNs, before this experiment)", fontsize=9)
+ax.set_title("(d) framework SOKM identity-cost prediction\n(from screen GRNs, before this experiment)", fontsize=10)
 
 plt.tight_layout()
 
@@ -99,3 +99,4 @@ else:
 
 plt.savefig(os.path.join(OUT, "fig4_sokm_validation.png"), dpi=200)
 print("FIG4_DONE", flush=True)
+

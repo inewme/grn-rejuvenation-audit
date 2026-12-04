@@ -35,7 +35,7 @@ pred_all = pd.read_csv(os.path.join(PS, "predictions.csv"))
 # Round-2 R1: per-panel legends collided with the bottom-right inset boxes in
 # three panels; use one deduplicated figure-level legend below the grid and
 # raise the inset z-order so it stays fully readable.
-fig, axes = plt.subplots(2, 4, figsize=(17, 8.8))
+fig, axes = plt.subplots(2, 4, figsize=(13, 6.7))
 axes = axes.ravel()
 leg_handles, leg_labels = [], []
 seen_leg = set()
@@ -71,9 +71,10 @@ for ax, ty in zip(axes, types):
         ax.scatter(cc.drift_raw, cc.rejuvenation_frac, marker=m, s=70, color=col,
                    zorder=4, label=lb)
     ax.set_xscale("symlog", linthresh=1e-6)
-    ax.set_title(ty, fontsize=10)
-    ax.set_xlabel("predicted identity drift (raw, propagated influence)")
-    ax.set_ylabel("rejuvenation capacity (frac of max)")
+    ax.tick_params(labelsize=11)
+    ax.set_title(ty, fontsize=12)
+    ax.set_xlabel("predicted identity drift (raw)", fontsize=11.5)
+    ax.set_ylabel("rejuvenation capacity (frac of max)", fontsize=11.5)
     handles, labels = ax.get_legend_handles_labels()
     for h, l in zip(handles, labels):
         if l not in seen_leg:
@@ -92,12 +93,12 @@ for ax, ty in zip(axes, types):
                  for i in [flag] + others]
         txt = "selected representatives:\n" + "\n".join(lines)
         ax.text(0.98, 0.02, txt, transform=ax.transAxes, ha="right", va="bottom",
-                fontsize=5.5, zorder=10,
+                fontsize=8.5, zorder=10,
                 bbox=dict(boxstyle="round", fc="white", ec="0.7", alpha=0.9))
 axes[-1].set_visible(False)
-fig.legend(leg_handles, leg_labels, loc="upper center", ncol=5, fontsize=8,
+fig.legend(leg_handles, leg_labels, loc="upper center", ncol=5, fontsize=11,
            frameon=False, bbox_to_anchor=(0.5, 1.0))
-plt.tight_layout(rect=[0, 0, 1, 0.955])
+plt.tight_layout(rect=[0, 0, 1, 0.945])
 plt.savefig(os.path.join(OUT, "fig1_svz_pareto_frontiers.png"), dpi=300)
 plt.close()
 
@@ -109,7 +110,7 @@ plt.close()
 # highlighted, matching Fig 3 and the text.
 R = pd.read_csv(os.path.join(RV, "variant_comparison.csv"))
 S = pd.read_csv(os.path.join(RV, "validation_summary.csv"))
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.4))
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.4))
 labels = {"V1_factor_mean": "V1 expr direction", "V2_dose_weighted": "V2 dose-weighted",
           "V3_grn_norm_signed": "V3 GRN signed", "V4_grn_mag_norm": "V4 GRN magnitude",
           "MAIN": "Main prediction\n(pre-specified)"}
@@ -129,15 +130,16 @@ for i, ds in enumerate(["msc_screen", "adipo_screen"]):
     for xi, v in zip(x, vals):
         ax1.text(xi + (i - 0.5) * w, v + (0.03 if v >= 0 else -0.06),
                  f"{v:.3f}" if abs(v) < 0.01 else f"{v:.2f}",
-                 ha="center", fontsize=7)
+                 ha="center", fontsize=8.5)
 ax1.axhline(0, color="k", lw=0.6)
 n95_max = float(max(S.null_rho_signed_p95.max(), R.null_abs_rho_p95.max()))
 ax1.axhspan(-n95_max, n95_max, color="grey", alpha=0.08, label="random null 95% (max)")
 ax1.set_xticks(x)
-ax1.set_xticklabels(labels.values(), fontsize=8)
-ax1.set_ylabel("Spearman rho vs pasta shift (directional)")
-ax1.legend(fontsize=8)
-ax1.set_title("(a) rejuvenation ranking validation", fontsize=10)
+ax1.set_xticklabels(labels.values(), fontsize=9)
+ax1.set_ylabel("Spearman rho vs pasta shift (directional)", fontsize=10)
+ax1.tick_params(labelsize=9.5)
+ax1.legend(fontsize=9)
+ax1.set_title("(a) rejuvenation ranking validation", fontsize=11)
 
 # identity axis: audited predicted drift (script 55 rerun) vs expression-correlation readout
 cb = pd.read_csv(os.path.join(BASE, "results", "roux_scnym", "identity_axis_combos.csv"))
@@ -152,14 +154,15 @@ for i, (ds, col) in enumerate([("msc_screen", "#1f77b4"), ("adipo_screen", "#ff7
                 label="SOKM" if i == 0 else None)
     for _, r in sk.iterrows():
         ax2.annotate("SOKM", (r.drift_mag, r.readout_expr), textcoords="offset points",
-                     xytext=(5, 3), fontsize=7, color="crimson")
+                     xytext=(5, 3), fontsize=8.5, color="crimson")
     rho, pp = spearmanr(d.drift_mag, d.readout_expr)
     ax2.text(0.02, 0.95 - i * 0.09, f"{ds.replace('_screen','')}: rho={rho:.3f} (p={pp:.3f})",
-             transform=ax2.transAxes, color=col, fontsize=9)
-ax2.set_xlabel("predicted identity influence (GRN, raw)")
-ax2.set_ylabel("observed identity drift\n(expression-correlation readout)")
-ax2.legend(fontsize=8)
-ax2.set_title("(b) identity axis (audited, SOKM highlighted)", fontsize=10)
+             transform=ax2.transAxes, color=col, fontsize=9.5)
+ax2.set_xlabel("predicted identity influence (GRN, raw)", fontsize=10)
+ax2.set_ylabel("observed identity drift\n(expression-correlation readout)", fontsize=10)
+ax2.tick_params(labelsize=9.5)
+ax2.legend(fontsize=9)
+ax2.set_title("(b) identity axis (audited, SOKM highlighted)", fontsize=11)
 plt.tight_layout()
 plt.savefig(os.path.join(OUT, "fig2_roux_validation.png"), dpi=300)
 plt.close()

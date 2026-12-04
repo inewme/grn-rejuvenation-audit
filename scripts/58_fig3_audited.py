@@ -1,4 +1,4 @@
-# 58_fig3_audited.py: regenerate fig3 from the audited per-combination table
+﻿# 58_fig3_audited.py: regenerate fig3 from the audited per-combination table
 # (55 rerun output identity_axis_combos.csv) so the figure, the legend, and the
 # permutation-calibrated numbers in Section 2.3 all come from the same file.
 # Panels: 2 tissues x 3 readouts; framework predicted drift (x) vs readout (y);
@@ -33,25 +33,25 @@ for i, ds in enumerate(["msc_screen", "adipo_screen"]):
         rk, pk = spearmanr(d.drift_mag, d[f"readout_{k}"])
         for _, r in d[d.combination == "SOKM"].iterrows():
             ax.annotate("SOKM", (r.drift_mag, r[f"readout_{k}"]),
-                        textcoords="offset points", xytext=(6, 4), fontsize=8, color="crimson")
+                        textcoords="offset points", xytext=(6, 4), fontsize=9.5, color="crimson")
         oskm = [c for c in d.combination if ("O" in c or "S" in c) and c != "SOKM"]
         for c in oskm:
             r = d[d.combination == c].iloc[0]
             ax.annotate(c, (r.drift_mag, r[f"readout_{k}"]),
-                        textcoords="offset points", xytext=(4, -9), fontsize=6, color="gray")
+                        textcoords="offset points", xytext=(4, -9), fontsize=8, color="gray")
         # reviewer round-6 F6: stats inside the axes (long titles were clipped
         # at the right panel edge); no repository script numbers in titles
         ax.text(0.03, 0.97, f"rho = {rk:.3f}\np = {pk:.3f}", transform=ax.transAxes,
-                ha="left", va="top", fontsize=8,
+                ha="left", va="top", fontsize=9.5,
                 bbox=dict(boxstyle="round", fc="white", ec="0.6", alpha=0.85))
-        ax.set_title(label, fontsize=9)
-        ax.set_xlabel("Framework predicted identity drift", fontsize=8)
-        ax.set_ylabel(label, fontsize=8)
-        ax.tick_params(labelsize=7)
+        ax.set_title(label, fontsize=10.5)
+        ax.set_xlabel("Framework predicted identity drift", fontsize=9.5)
+        ax.set_ylabel(label, fontsize=9.5)
+        ax.tick_params(labelsize=9); ax.tick_params(labelsize=7)
     fish_txt = (f"Fisher nominal p = {row.fisher_p_nominal:.4f} | "
                 f"permutation-calibrated empirical p = {row.fisher_p_empirical:.3f}")
     axes[i, 0].annotate(fish_txt, xy=(0.02, -0.26), xycoords="axes fraction",
-                        fontsize=9, fontweight="bold")
+                        fontsize=10.5, fontweight="bold")
     axes[i, 1].text(0.5, 1.12, ROW_TITLE[ds], transform=axes[i, 1].transAxes,
                     ha="center", fontsize=12, fontweight="bold")
 
@@ -61,3 +61,4 @@ out = os.path.join(BASE, "results", "figures", "fig3_identity_evidence.png")
 fig.savefig(out, dpi=200)
 print("saved:", out, flush=True)
 print("FIG3_AUDITED_DONE", flush=True)
+
