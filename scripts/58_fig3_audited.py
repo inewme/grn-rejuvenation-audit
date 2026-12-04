@@ -43,7 +43,7 @@ for i, ds in enumerate(["msc_screen", "adipo_screen"]):
             # snug diagonal placement toward panel interior (~10pt gap);
             # adipo/comp panel: user-requested upper-right placement (clear area)
             if ds == "adipo_screen" and k == "comp":
-                dx, dy, ha, va = 9, 9, "left", "bottom"
+                dx, dy, ha, va = 0, 10, "center", "bottom"
             elif near_right and near_top:
                 dx, dy, ha, va = -11, -11, "right", "top"
             elif near_right:
@@ -52,9 +52,10 @@ for i, ds in enumerate(["msc_screen", "adipo_screen"]):
                 dx, dy, ha, va = 0, -11, "center", "top"
             else:
                 dx, dy, ha, va = 7, 4, "left", "bottom"
+            fs = 9 if (ds == "adipo_screen" and k == "comp") else 9.5
             ax.annotate("SOKM", (r.drift_mag, r[f"readout_{k}"]),
                         textcoords="offset points", xytext=(dx, dy),
-                        ha=ha, va=va, fontsize=9.5, color="crimson")
+                        ha=ha, va=va, fontsize=fs, color="crimson")
         oskm = [c for c in d.combination if c in ("OSK", "OSKM")]
         for c in oskm:
             r = d[d.combination == c].iloc[0]
