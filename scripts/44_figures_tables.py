@@ -179,8 +179,16 @@ for i, (ds, col) in enumerate([("msc_screen", "#1f77b4"), ("adipo_screen", "#ff7
                 marker="D", edgecolors="k", linewidths=0.4, zorder=4,
                 label="SOKM" if i == 0 else None)
     for _, r in sk.iterrows():
+        xr = ax2.get_xlim()
+        yr = ax2.get_ylim()
+        near_right = r.drift_mag > xr[0] + 0.75 * (xr[1] - xr[0])
+        near_top = r.readout_expr > yr[0] + 0.8 * (yr[1] - yr[0])
         ax2.annotate("SOKM", (r.drift_mag, r.readout_expr), textcoords="offset points",
-                     xytext=(5, 3), fontsize=8.5, color="crimson")
+                     xytext=(-34, 3 if not near_top else -14) if near_right
+                     else ((5, -14) if near_top else (5, 3)),
+                     ha="right" if near_right else "left",
+                     va="top" if near_top else "bottom",
+                     fontsize=8.5, color="crimson")
     rho, pp = spearmanr(d.drift_mag, d.readout_expr)
     ax2.annotate(f"{ds.replace('_screen','')}: rho={rho:.3f} (p={pp:.3f})",
                  xy=(0.02, -0.16 - i * 0.085), xycoords="axes fraction",

@@ -37,11 +37,15 @@ for i, ds in enumerate(["msc_screen", "adipo_screen"]):
         rk, pk = spearmanr(d.drift_mag, d[f"readout_{k}"])
         for _, r in d[d.combination == "SOKM"].iterrows():
             xr = ax.get_xlim()
+            yr = ax.get_ylim()
             near_right = r.drift_mag > xr[0] + 0.75 * (xr[1] - xr[0])
+            near_top = r[f"readout_{k}"] > yr[0] + 0.8 * (yr[1] - yr[0])
             ax.annotate("SOKM", (r.drift_mag, r[f"readout_{k}"]),
                         textcoords="offset points",
-                        xytext=(-34, 4) if near_right else (6, 4),
+                        xytext=(-34, 4 if not near_top else -13) if near_right
+                        else ((6, -13) if near_top else (6, 4)),
                         ha="right" if near_right else "left",
+                        va="top" if near_top else "bottom",
                         fontsize=9.5, color="crimson")
         oskm = [c for c in d.combination if c in ("OSK", "OSKM")]
         for c in oskm:
