@@ -1,7 +1,7 @@
 # Network-propagation topology shows no detectable ranking of rejuvenation magnitude or factor-level identity cost among reprogramming combinations
 
 **Author:** Lianqing Huang (ORCID: 0009-0001-7723-066X); Independent Researcher; correspondence: ihwork@163.com
-**Research Paper submitted to *Science China Life Sciences*. All numbers are from the final files of the archived repository.**
+**Research Paper submitted to *Science China Life Sciences*.**
 
 ---
 
