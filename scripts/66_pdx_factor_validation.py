@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """66_pdx_factor_validation.py: factor-level back-validation statistics
 (SCLS round-6 M6/S1/Limitations-5; Sengstack PNAS 2026 Perturb-seq, ref16).
 
