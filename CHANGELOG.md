@@ -4,6 +4,45 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.8 (2026-12-19) — Pareto-frontier fix, full-precision OSK topology, chain rerun (Zenodo v1.1.1)
+
+- Pareto fix: `list_pareto` in scripts 42/49b/49d/60 swept the objective plane
+  in the wrong direction (drift descending), retaining dominated combinations
+  and discarding non-dominated ones (48 archived frontier rows: 40 dominated).
+  Corrected to sweep drift ascending keeping strictly increasing rejuvenation
+  records; frontiers, representative sets, candidate table and Figure 1
+  regenerated (FINAL: `results/pareto_svz/*_pareto_frontier.csv`,
+  `candidate_table.csv`, `predictions.csv`; frontier_n = 2/1/134/1/1/2/1).
+- New representative sets (v1.1.1): astrocyte Pcbd1+Bcl6b (1.00/1.00) and
+  Sox10+Bcl6b (0.995/0.00); OPC Ahr+Cebpe (1.00/0.00); oligodendrocyte
+  Rfx4+Dab2+Maf (0.73/0.18) etc.; microglia Alx3+Alx4 (degenerate, pool-order
+  determined); neuroblast Ar+Egr4+Gli1+Isl1 (1.00/0.00); endothelial
+  Msx1+Ctf1+Ehf+Eya2 (1.00/1.00) and Ctf1+Ehf+Eya2 (0.921/0.00); cycling
+  Ahr+Ankrd7 (degenerate). 22 unique factors, 17 (77%) DNA-binding; 6/22 with
+  direct/pathway/protein precedents.
+- Full-precision OSK-topology correlation: script 56 now reads OSK fractions
+  from controls_summary.csv instead of statement-rounded strings (the rounding
+  created a spurious Oligodendrocyte/Neuroblast tie); script 62 stores
+  unrounded ageup fractions. ρ = 0.600, nominal p = 0.285, exact permutation
+  p = 0.35 (120 perms), Fisher-z CI −0.60 to 0.97, null |ρ| p95 = 0.90;
+  identical under age-up modules (FINAL: `m1_osk_topology_table.csv`,
+  `osk_topology_ci.csv`, `pareto_svz_ageup/osk_topology_ageup_corr.csv`).
+- Degeneracy mechanism documented (reachability audit, temp scripts): pool TFs
+  are module master regulators, so received-orientation scores require module
+  genes to regulate pool TFs in return; reverse edges exist in astrocyte/
+  oligodendrocyte/endothelial and (via Cebpe) OPC, absent in Microglia/Cycling.
+- Seed stability / damping / pool-30 updated to the corrected frontiers:
+  top-candidate agreement 1.0 in all seven types; frontier Jaccard 0.85
+  (astro, near-tied top members) and 0.10 (oligo, 134-member flat front);
+  damping and pool-30 flips confined to oligodendrocyte (+ neuroblast,
+  endothelial under pool-30). Age-up frontier overlap: flagship on the ageup
+  frontier in 4/7 types (FINAL: `seed_stability.csv`, `sensitivity_summary.csv`,
+  `circularity_comparison.csv`).
+- Manuscript 2.1/2.2/2.5/2.6/2.7/Table 2/Limitations 9 + correction paragraph,
+  S1 entries, cover letter and ASCII variants updated; "42-literal" renamed to
+  the explicit reverse-orientation description; CRA/CRI mode-averaging note
+  added to 2.8; "this revision" phrasing made self-contained.
+
 ## v3.7 (2026-12-18/19) — SVZ self-loop correction and full pipeline rerun (Zenodo v1.1.0)
 
 - Self-loop fix: the TF→module edge tables contained 1,048 TF→itself edges

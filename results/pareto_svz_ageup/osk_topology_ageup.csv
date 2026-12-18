@@ -1,8 +1,8 @@
 cell_type,anchor_note,anchor_present,osk_frac_ageup,osk_frac_original,measured_PR_rejuv_frac
-Astrocyte_qNSC,OSK,True,0.016,0.02,0.561
-OPC,OSK,True,0.456,12.59,0.139
-Oligodendrocyte,OSK,True,0.0,0.0,-0.039
-Microglia,EZH2,False,6.627,,0.531
+Astrocyte_qNSC,OSK,True,0.016095792547760192,0.0160893699568137,0.561
+OPC,OSK,True,0.4561642247740124,12.593329436320532,0.139
+Oligodendrocyte,OSK,True,0.00024133696334769446,0.0001931741873101,-0.039
+Microglia,EZH2,False,6.626621903017492,,0.531
 Neuroblast,OSK,True,0.0,0.0,-0.029
-Endothelial,OSK,True,0.044,0.07,0.653
+Endothelial,OSK,True,0.043642053139620364,0.0659735375460001,0.653
 Cycling,EZH2,False,0.0,,0.367

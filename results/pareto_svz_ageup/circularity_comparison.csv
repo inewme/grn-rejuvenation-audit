@@ -1,8 +1,8 @@
 type,n_frontier_ageup,top5_overlap_original,original_top_in_ageup_frontier,ageup_max_capacity,orig_max_capacity
 Astrocyte_qNSC,2,1,True,1.0,1.0
-OPC,4,1,True,1.0,1.0
-Oligodendrocyte,5,0,False,1.0,1.0
-Microglia,1,0,False,1.0,0.0
-Neuroblast,31,5,True,1.0,0.73
-Endothelial,14,0,False,1.0,0.723
-Cycling,1,0,False,0.0,0.0
+OPC,1,0,False,1.0,1.0
+Oligodendrocyte,49,1,False,1.0,0.728
+Microglia,4,0,True,1.0,0.0
+Neuroblast,1,1,True,1.0,1.0
+Endothelial,2,0,False,1.0,1.0
+Cycling,1,1,True,0.0,0.0

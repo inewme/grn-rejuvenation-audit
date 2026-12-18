@@ -167,7 +167,8 @@ def load_graph(ty):
     return gn, gidx, M
 
 def list_pareto(rej, drf):
-    order = np.lexsort((rej, -drf))
+    # true non-dominated set (sweep drift ascending, rej records; see 42)
+    order = np.lexsort((-rej, drf))
     front, best = [], -np.inf
     for i in order:
         if rej[i] > best:

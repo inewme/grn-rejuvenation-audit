@@ -1,2 +1,2 @@
 type,factors,size,rejuvenation_frac,drift_frac,rejuvenation_raw,drift_raw,dir_coupling,pred_conf,conf_anchored,young_conf_med,young_conf_q05
-Cycling,"Ahr, Hist1h2bp",2,0.0,1.0,0.0,0.0013768963592233232,0.3408,0.918,True,0.9179,0.5522
+Cycling,"Ahr, Ankrd7",2,0.0,0.0,0.0,0.0,0.4259,0.9179,True,0.9179,0.5522

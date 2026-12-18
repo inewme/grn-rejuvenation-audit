@@ -1,12 +1,12 @@
 cell_type,osk_anchor,osk_predicted_rej,selected_max_capacity,measured_PR_rejuv_frac
-Endothelial,present,0.07,0.723,0.653
-Astrocyte_qNSC,present,0.02,1.0,0.561
+Endothelial,present,0.0659735375460001,1.0,0.653
+Astrocyte_qNSC,present,0.0160893699568137,1.0,0.561
 Microglia,absent_EZH2ref,,0.0,0.531
 Immune_other,n/a_in_vivo_only,,,0.383
 Cycling,absent_EZH2ref,,0.0,0.367
 ChoroidPlexus,n/a_in_vivo_only,,,0.176
-OPC,present,12.59,1.0,0.139
+OPC,present,12.593329436320532,1.0,0.139
 Neutrophil,n/a_in_vivo_only,,,0.136
 Pericyte,n/a_in_vivo_only,,,0.056
-Neuroblast,present,0.0,0.73,-0.029
-Oligodendrocyte,present,0.0,1.0,-0.039
+Neuroblast,present,0.0,1.0,-0.029
+Oligodendrocyte,present,0.0001931741873101,0.728,-0.039

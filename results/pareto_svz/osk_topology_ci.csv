@@ -1,2 +1,2 @@
 n,rho,p_spearman,fisherz_ci95_low,fisherz_ci95_high,perm_null_p95_abs,perm_null_min,perm_null_max,p_exact_permutation_two_sided,n_permutations
-5,0.667,0.219,-0.52,0.98,0.872,-0.97,0.97,0.267,120
+5,0.6,0.285,-0.6,0.97,0.9,-1.0,1.0,0.35,120

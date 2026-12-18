@@ -72,7 +72,8 @@ for ty in TYPES:
     anchor_present = (not osk_missing) and note == "OSK"
     rows.append(dict(
         cell_type=ty, anchor_note=note, anchor_present=anchor_present,
-        osk_frac_ageup=round(osk_frac, 3),
+        osk_frac_ageup=float(osk_frac),  # full precision (review round: rounding
+        # to 3 decimals created spurious ties and biased the rank correlation)
         osk_frac_original=orig_osk.get(ty, np.nan),
         measured_PR_rejuv_frac=measured.get(ty, np.nan)))
 df = pd.DataFrame(rows)

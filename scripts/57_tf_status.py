@@ -34,6 +34,10 @@ FUNC = {
     "Npm2": "chromatin_or_chaperone", "Pcbd1": "enzyme",
     "Calcoco1": "autophagy_receptor", "Per3": "clock_protein",
     "Cebpe": "dna_binding_tf", "Ehf": "dna_binding_tf",
+    # post-frontier-fix representative factors (v1.1.1 rerun)
+    "Sox10": "dna_binding_tf", "Sox21": "dna_binding_tf", "Rfx4": "dna_binding_tf",
+    "Maf": "dna_binding_tf", "Hlf": "dna_binding_tf", "Myt1": "dna_binding_tf",
+    "Egr4": "dna_binding_tf",
     # poorly characterized
     "Ankrd22": "poorly_characterized", "Ankrd7": "poorly_characterized",
     "Pdcd11": "poorly_characterized",

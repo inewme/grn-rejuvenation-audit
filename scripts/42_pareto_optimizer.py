@@ -73,8 +73,12 @@ def module_genes(ty):
     return {k: set(v["gene"]) for k, v in m.groupby("module")}
 
 def list_pareto(rej, drf):
-    # maximize rej, minimize drift
-    order = np.lexsort((rej, -drf))
+    # maximize rej, minimize drift: sweep drift ascending keeping strictly
+    # increasing rej records -> true non-dominated set; among equal-drift
+    # ties only the highest-rej member survives (review round: the previous
+    # lexsort((rej, -drf)) swept drift DESCENDING and kept same-drift
+    # lower-rej points while dropping true frontier points)
+    order = np.lexsort((-rej, drf))
     front, best = [], -np.inf
     for i in order:
         if rej[i] > best:

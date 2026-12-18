@@ -11,15 +11,15 @@ import pandas as pd
 
 BASE = r"D:\code\bioinformatics\yinguojiyintiaokongwangluo"
 
-# representative combinations per type (from candidate_table.csv top rows,
-# regenerated after the self-loop exclusion, scripts 40b/42 v1.1.0)
+# representative combinations per type (from candidate_table.csv, regenerated
+# after the self-loop exclusion AND the Pareto-frontier fix, v1.1.1)
 COMBOS = {
-    "Astrocyte_qNSC": ["Pcbd1", "Bcl6b"],
-    "OPC": ["Ahr", "Cebpe", "Alx3"],
-    "Oligodendrocyte": ["Ascl1", "Dab2", "Sox3", "Ebf1", "Pou3f2", "Epas1"],
+    "Astrocyte_qNSC": ["Pcbd1", "Bcl6b", "Sox10"],
+    "OPC": ["Ahr", "Cebpe"],
+    "Oligodendrocyte": ["Rfx4", "Dab2", "Maf", "Sox21", "Hlf", "Myt1"],
     "Microglia": ["Alx3", "Alx4"],
-    "Neuroblast": ["Ahr", "Alx3", "Klf5", "Gli1", "Isl1"],
-    "Endothelial": ["Msx1", "Aebp1", "Ctf1", "Eya2", "Ehf"],
+    "Neuroblast": ["Ar", "Egr4", "Gli1", "Isl1"],
+    "Endothelial": ["Msx1", "Ctf1", "Ehf", "Eya2"],
     "Cycling": ["Ahr", "Ankrd7"],
 }
 
@@ -45,6 +45,15 @@ ANNOT = {
     "Ctf1":    ("protein", "recombinant cardiotrophin-1 / gp130 (LIFR) pathway agonists", "secreted IL-6-family cytokine; protein deliverable"),
     "Eya2":    ("pathway", "EYA phosphatase inhibitors (benzarone/BS-119 class)", "EYA-family inhibitors published"),
     "Ehf":     ("none", "-", "ETS-family TF, no known direct modulator"),
+    # post-frontier-fix representative factors (v1.1.1)
+    "Sox10":   ("none", "-", "Sox-family HMG-box TF (myelin Schwann-cell lineage), no known direct modulator"),
+    "Rfx4":    ("none", "-", "RFX-family winged-helix TF, no known direct modulator"),
+    "Maf":     ("none", "-", "large-Maf bZIP TF, no direct modulator (c-Maf inhibitors are preclinical)"),
+    "Sox21":   ("none", "-", "Sox-family HMG-box TF, no known direct modulator"),
+    "Hlf":     ("none", "-", "PAR bZIP TF (prosurvival, PAR bZIP family), no direct compound"),
+    "Myt1":    ("none", "-", "C2H2 zinc-finger TF (myelin), no known modulator"),
+    "Ar":      ("direct", "androgen receptor agonists/antagonists (testosterone, enzalutamide)", "extensive pharmacology"),
+    "Egr4":    ("none", "-", "EGR-family C2H2 TF, no known direct modulator"),
     "Ankrd7":  ("none", "-", "no known modulator"),
 }
 

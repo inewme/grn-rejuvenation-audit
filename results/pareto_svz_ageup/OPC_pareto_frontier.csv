@@ -1,5 +1,2 @@
 type,factors,size,rejuvenation_frac,drift_frac,rejuvenation_raw,drift_raw,dir_coupling,pred_conf,conf_anchored,young_conf_med,young_conf_q05
-OPC,"Ahr, Alx3",2,0.0,0.0,0.0,0.0,0.4239,0.8513,True,0.8513,0.6533
-OPC,"Ahr, Emx2",2,0.9673984983210729,0.0,1.306846070552346,0.0,0.4497,0.8513,True,0.8513,0.6533
-OPC,"Ahr, Cebpe",2,0.03260150167892699,0.0,0.04404094531586826,0.0,0.5905,0.8513,True,0.8513,0.6533
 OPC,"Cebpe, Emx2",2,1.0,0.0,1.3508870158682142,0.0,0.6248,0.8513,True,0.8513,0.6533

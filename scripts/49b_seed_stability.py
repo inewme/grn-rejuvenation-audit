@@ -30,7 +30,8 @@ def module_genes(ty):
     return {k: set(v["gene"]) for k, v in m.groupby("module")}
 
 def list_pareto(rej, drf):
-    order = np.lexsort((rej, -drf))
+    # true non-dominated set (sweep drift ascending, rej records; see 42)
+    order = np.lexsort((-rej, drf))
     front, best = [], -np.inf
     for i in order:
         if rej[i] > best:
