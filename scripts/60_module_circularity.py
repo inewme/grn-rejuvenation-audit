@@ -84,6 +84,7 @@ for ty in TYPES:
     rows = []
     for j, (g, mname) in enumerate(zip(mod_keep, mod_mod)):
         cand = np.where(abs_c[j] >= 0.3)[0]
+        cand = cand[tfs[cand] != g]  # exclude self-pairs (rho = 1 by construction)
         if len(cand) == 0:
             continue
         top = cand[np.argsort(-abs_c[j, cand])][:5]

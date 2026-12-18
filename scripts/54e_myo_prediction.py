@@ -59,12 +59,14 @@ for src in ["AdipoA", "LungMyo"]:
     Tc = Tsub - Tsub.mean(0)
     rho = (Tc.T @ Mc) / np.sqrt(np.outer((Tc ** 2).sum(0) + 1e-12, (Mc ** 2).sum(0) + 1e-12))
     edges = []
+    tfs_arr = np.asarray(tfs_in)
     for j, gname in enumerate(ident_genes):
         r = np.abs(rho[:, j])
-        top = np.argsort(-r)[:5]
+        cand = np.where(r >= 0.3)[0]
+        cand = cand[tfs_arr[cand] != gname]  # exclude self-pairs (rho = 1 by construction)
+        top = cand[np.argsort(-r[cand])][:5]
         for i in top:
-            if r[i] >= 0.3:
-                edges.append((gname, tfs_in[i], float(rho[i, j])))
+            edges.append((gname, tfs_in[i], float(rho[i, j])))
     te = pd.DataFrame(edges, columns=["target", "regulator", "w"])
     print(f"{lab}: tf_edges {len(te)}", flush=True)
 

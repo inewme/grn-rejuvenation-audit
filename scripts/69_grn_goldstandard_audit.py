@@ -162,12 +162,19 @@ gs = pd.read_csv(os.path.join(BASE, "data", "goldstandard", "trrust_human.tsv"),
                  sep="\t", header=None,
                  names=["src", "dst", "effect", "pmid"], dtype=str)
 gs["effect"] = gs.effect.map({"Activation": 1, "Repression": -1}).fillna(0)
+gs = gs[gs.src != gs.dst]  # TRRUST has no self-regulation entries, but guard
+# the gold sets against degenerate pairs regardless
 log(f"TRRUST: {len(gs)} edges, {gs.src.nunique()} TFs")
 
 # ---------- 1. GRN ensemble ----------
 grn = pd.read_csv(os.path.join(BASE, "results", "netID_grn_pdx", "PD32_control",
                                "edges_signed.csv"))
 grn = grn.rename(columns={"regulator": "src", "target": "dst"})
+n_sl_grn = int((grn.src == grn.dst).sum())
+grn = grn[grn.src != grn.dst]  # self-loops are trivially recoverable and would
+# inflate AUROC/EPR if present in the inferred ranking
+log(f"GRN ensemble: {len(grn)} edges, {grn.src.nunique()} regulators "
+    f"(self-loops removed: {n_sl_grn})")
 log(f"GRN ensemble: {len(grn)} edges, {grn.src.nunique()} regulators")
 U = set(grn.src) | set(grn.dst)
 g_grn = gs[gs.src.isin(U) & gs.dst.isin(U)]
@@ -193,7 +200,10 @@ dst_c = (cmap.get("target") or cmap.get("gene") or cmap.get("target_gene")
 w_c = (cmap.get("weight") or cmap.get("rho") or cmap.get("corr")
        or cmap.get("pearson"))
 mod = mod.rename(columns={src_c: "src", dst_c: "dst", w_c: "weight"})
-log(f"module edges: {len(mod)}, universe "
+n_sl_mod = int((mod.src == mod.dst).sum())
+mod = mod[mod.src != mod.dst]  # exclude TF->itself rows (rho = 1 by
+# construction when the module gene is itself a perturbed TF)
+log(f"module edges: {len(mod)} (self-loops removed: {n_sl_mod}), universe "
     f"{mod.src.nunique()} TFs x {mod.dst.nunique()} targets")
 Um = set(mod.src) | set(mod.dst)
 g_mod = gs[gs.src.isin(Um) & gs.dst.isin(Um)]

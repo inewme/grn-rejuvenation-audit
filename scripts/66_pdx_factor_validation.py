@@ -49,6 +49,10 @@ t = pd.read_csv(os.path.join(RES, "module_tf_edges.csv")).rename(columns={"rho":
 t = t[["module_gene", "module", "regulator", "w"]].rename(columns={"module_gene": "target"})
 e = pd.concat([g[["target", "regulator", "w"]], t], ignore_index=True)
 e = e.groupby(["target", "regulator"], as_index=False)["w"].mean()
+n_sl = int((e.target == e.regulator).sum())
+e = e[e.target != e.regulator]  # self-loops carry no propagation signal and
+# would inflate per-TF scores (a TF regulating itself adds a constant path)
+log(f"self-loop edges removed at merge: {n_sl}")
 genes = sorted(set(e["target"]) | set(e["regulator"]))
 gidx = {x: i for i, x in enumerate(genes)}
 W = sp.csr_matrix((e["w"].values,

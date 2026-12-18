@@ -18,4 +18,4 @@ largest cluster 0 (1369 cells) top genes: ['MT2A' 'VIM' 'ACTB' 'GAPDH' 'MT-CO1' 
 aging module (lfc_age>0.5): 19 genes: ['IGFBP2', 'SFRP1', 'ALDH1A1', 'PAPPA', 'ASS1', 'LOXL4', 'SERPING1', 'IGFBP6', 'RGCC', 'GAS6', 'ARRDC4', 'MT1X', 'CCL2', 'HSPB6', 'COX7A1', 'TGM2', 'TIMP3', 'FBLN1', 'L1CAM']
 modules.csv saved: identity=2981, aging_driver=19
 edge computation: 114 TF columns x 3000 module genes over 5530 cells
-module_tf_edges.csv saved: 7097 edges, 51 regulators, aging edges=67, identity edges=7030
+module_tf_edges.csv saved: 7080 edges, 31 regulators, aging edges=67, identity edges=7013

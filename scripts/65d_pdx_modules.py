@@ -113,6 +113,9 @@ tfs = genes[tf_idx]
 rows = []
 for j, (g, mname) in enumerate(zip(mod_keep, mod_mod)):
     cand = np.where(np.abs(corr[j]) >= 0.3)[0]
+    cand = cand[tfs[cand] != g]  # exclude self-pairs: a TF that is itself a
+    # module gene has rho = 1 with itself by construction, which would seed
+    # trivial self-loops into the propagation graph (2.8) and the TRRUST audit
     if len(cand) == 0:
         continue
     top = cand[np.argsort(-np.abs(corr[j, cand]))][:5]

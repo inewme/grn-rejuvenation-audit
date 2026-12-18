@@ -51,6 +51,10 @@ for ty in TYPES:
     rows = []
     for j, (g, mname) in enumerate(zip(mod_keep, mod_mod)):
         cand = np.where(abs_c[j] >= 0.3)[0]
+        cand = cand[tfs[cand] != g]  # exclude self-pairs: a module gene that is
+        # itself a TF correlates rho = 1 with itself by construction, seeding
+        # trivial self-loops into the propagation graph and inflating the
+        # module-member TF's own master-regulator/propagation score
         if len(cand) == 0:
             continue
         top = cand[np.argsort(-abs_c[j, cand])][:5]

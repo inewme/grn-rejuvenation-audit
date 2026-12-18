@@ -54,6 +54,8 @@ def load_graph(ty):
     e = pd.concat([g[["target", "regulator", "w"]], t], ignore_index=True)
     # average duplicate edges (gene in both sources)
     e = e.groupby(["target", "regulator"], as_index=False)["w"].mean()
+    e = e[e.target != e.regulator]  # self-loops carry no propagation signal (guard;
+    # module_tf_edges already exclude self-pairs since the self-loop fix)
     genes = sorted(set(e["target"]) | set(e["regulator"]))
     gidx = {x: i for i, x in enumerate(genes)}
     W = sp.csr_matrix((e["w"].values,

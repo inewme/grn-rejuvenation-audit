@@ -10,7 +10,7 @@ import pandas as pd
 BASE = r"D:\code\bioinformatics\yinguojiyintiaokongwangluo"
 
 FUNC = {
-    # DNA-binding transcription factors (21)
+    # DNA-binding transcription factors
     "Ahr": "dna_binding_tf", "Alx3": "dna_binding_tf", "Alx4": "dna_binding_tf",
     "Ar": "dna_binding_tf", "Arntl2": "dna_binding_tf", "Bcl6b": "dna_binding_tf",
     "Creb3l4": "dna_binding_tf", "Ebf1": "dna_binding_tf", "Erg": "dna_binding_tf",
@@ -18,18 +18,23 @@ FUNC = {
     "Klf5": "dna_binding_tf", "Mecom": "dna_binding_tf", "Mnt": "dna_binding_tf",
     "Msx1": "dna_binding_tf", "Nr1i2": "dna_binding_tf", "Ptf1a": "dna_binding_tf",
     "Sox3": "dna_binding_tf", "Tef": "dna_binding_tf", "Zfp384": "dna_binding_tf",
-    # transcriptional cofactors / non-DNA-binding regulators (3)
+    "Ascl1": "dna_binding_tf", "Gli1": "dna_binding_tf", "Isl1": "dna_binding_tf",
+    "Pou3f2": "dna_binding_tf", "Epas1": "dna_binding_tf",
+    # transcriptional cofactors / non-DNA-binding regulators
     "Lmo4": "tf_cofactor", "Eya4": "tf_cofactor", "Nupr1": "tf_cofactor",
-    # signaling ligands / receptors / intracellular transducers (4)
+    "Eya2": "tf_cofactor",
+    # signaling ligands / receptors / intracellular transducers
     "Bmp6": "signaling_ligand_receptor", "Notch1": "signaling_ligand_receptor",
     "Smad7": "signaling_ligand_receptor", "Dab2": "signaling_ligand_receptor",
-    # cell-cycle / apoptosis regulators (3)
+    "Ctf1": "signaling_ligand_receptor", "Aebp1": "signaling_ligand_receptor",
+    # cell-cycle / apoptosis regulators
     "Bbc3": "cell_cycle_apoptosis", "Htatip2": "cell_cycle_apoptosis",
     "Pttg1": "cell_cycle_apoptosis",
-    # chromatin / chaperone / enzyme / autophagy (4)
+    # chromatin / chaperone / enzyme / autophagy
     "Npm2": "chromatin_or_chaperone", "Pcbd1": "enzyme",
     "Calcoco1": "autophagy_receptor", "Per3": "clock_protein",
-    # poorly characterized (3)
+    "Cebpe": "dna_binding_tf", "Ehf": "dna_binding_tf",
+    # poorly characterized
     "Ankrd22": "poorly_characterized", "Ankrd7": "poorly_characterized",
     "Pdcd11": "poorly_characterized",
 }
