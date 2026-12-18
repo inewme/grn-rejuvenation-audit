@@ -4,6 +4,33 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.7 (2026-12-18/19) — SVZ self-loop correction and full pipeline rerun (Zenodo v1.1.0)
+
+- Self-loop fix: the TF→module edge tables contained 1,048 TF→itself edges
+  (Spearman ρ = 1.0 by construction); excluded in scripts 40b/60 and the full
+  chain rerun (41, 42, 44, 49b, 49d, 51, 56, 57, 59, 60, 62; 49e for Fig 4).
+  All Section 2.1/2.2/2.5/2.6/2.7, Table 2, figure-legend and Limitations
+  numbers derive from the corrected outputs (FINAL):
+  `results/modules_svz/*_module_tf_edges.csv` (493–2,043 edges per type),
+  `results/pareto_svz/candidate_table.csv`, `controls_summary.csv`,
+  `seed_stability.csv`, `sensitivity_summary.csv`, `m1_osk_topology_table.csv`,
+  `osk_topology_ci.csv`, `results/pareto_svz_ageup/*`,
+  `results/myo_validation/myo_identity_prediction.csv`,
+  `results/pareto_svz/druggability_annotation.csv`.
+- New representative sets: astrocyte Pcbd1+Bcl6b, OPC Ahr+Cebpe,
+  oligodendrocyte Ascl1+Dab2+Sox3+Ebf1, microglia Alx3+Alx4, neuroblast
+  Gli1+Klf5, endothelial Msx1+Ctf1+Ehf, cycling Ahr+Ankrd7 (21 unique
+  factors, 15 = 71% DNA-binding).
+- Degenerate scales disclosed: pool-wide predicted rejuvenation exactly zero
+  in Microglia/Cycling; pool-wide predicted identity drift exactly zero in
+  OPC/Microglia/Neuroblast/Cycling (2.2 correction paragraph, Limitations 9).
+- OSK-topology comparison: ρ = 0.667, exact permutation p = 0.27 (120 perms),
+  Fisher-z CI −0.52 to 0.98, null |ρ| p95 = 0.87; identical under age-up-only
+  modules (`osk_topology_ageup_corr.csv`).
+- Msx1 Fig 4e: AdipoA 0.2061 (null mean 0.1172, p = 0.094); LungMyo 0.0613
+  (null mean 0.0912, p = 0.496).
+- Audit script added: `scripts/check_svz_selfloop_impact.py`.
+
 ## v3.6 (2026-12-04) — round-3 review fixes (finishing items R1–R4 + N5 + S1/S2 hardening)
 
 - R1 Fig1 legend/inset collision: per-panel legends replaced by one
