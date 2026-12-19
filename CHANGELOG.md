@@ -4,6 +4,26 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.13 (2026-12-19) — GeroScience version (target journal switched from BIB/Bioinformatics)
+
+- The Bioinformatics-format version was removed (`git rm -r docs/Bioinformatics_submission`);
+  the full original remains preserved untouched in `docs/archive/full_scls_20261219/`
+  and `docs/SCLS_submission/`.
+- New `docs/GeroScience_submission/` prepared from the preserved full text per
+  GeroScience (Springer) guidelines: Research Article; unstructured abstract
+  (213 words, 150–250 allowed); 4–6 keywords; numbered references in order of
+  first citation with DOIs (Springer style, 18 refs); Methods before Results;
+  Statements and Declarations (funding, competing interests, author
+  contributions, data/code availability, ethics, preprint); 5 figures embedded
+  + separate Fig1–Fig5 files; 2 tables.
+- Length: main text 9,789 words (Intro 634 + Methods ~3,100 + Results ~4,300 +
+  Discussion ~1,200); total ~12.6k including references/legends/tables —
+  GeroScience has no formal word limit for Research Articles (recent published
+  research articles: median ~6.7k, upper edge ~10.6k body words in a PMC sample).
+- No numbers changed relative to the audited v3.11 full text.
+- `Supplementary_Methods_S1_geroscience.md` = S1 + Appendix J (audit summary
+  Table S2 and moved details); `cover_letter_geroscience.md` added.
+
 ## v3.12 (2026-12-19) — Bioinformatics version: compressed Original Paper + preserved full snapshot
 
 - The full current manuscript (main text 15,468 words, commit 3e6cf59) was
