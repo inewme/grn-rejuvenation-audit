@@ -4,6 +4,29 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.18 (2026-12-19) — Second external review pass on the GeroScience manuscript
+
+- Orientation mechanism corrected (3 places: Methods orientation paragraph,
+  Methods Perturb-seq, Results factor-level; + S1 Appendix K): the received
+  orientation is degenerate in the Perturb-seq setting because the aging-module
+  genes carry no edges in the TF–TF backbone — NOT because "non-TF genes
+  cannot receive propagation" (the SVZ merged graph makes module genes
+  reachable via TF→module correlation edges).
+- S1 cross-references fixed: 50 "Section 2.x" strings → quoted Results section
+  titles; the single stale ref renumbered ([16]→[7], Sengstack).
+- Abstract scope qualifier aligned with Table 2: "(dual-objective in three SVZ
+  types, capacity-only in two, absent in Microglia and Cycling)".
+- "pre-specified" defined once at the Methods status sentence ("archived in the
+  repository before the corresponding outputs were produced").
+- Cover letter de-factualised: abstract word count corrected to 228
+  (whitespace-split); v2 preprint statement softened to "being updated" until
+  the v2 is actually posted.
+- Fig 3 verified against its legend by pixel inspection: all displayed values
+  (0.559/0.625/0.432; 0.272/0.229/0.386; empirical p 0.008/0.250) match the
+  audited legend — no regeneration needed despite the 12/05 timestamp.
+- Deliverables: S1 and cover letter converted to docx (pandoc gfm).
+- Abstract 228 words; docx rebuilt; no statistic changed.
+
 ## v3.17 (2026-12-19) — External review pass on the GeroScience manuscript (M1–M4, m1–m8)
 
 - M1 candidate-layer scope: Table 2 placeholder rows (Microglia/Cycling §) removed,
