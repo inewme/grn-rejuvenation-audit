@@ -4,6 +4,19 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.15 (2026-12-19) — Second GeroScience reviewer pass (GLM): figure citations, abbreviation definitions, style
+
+- Fixed missing in-text citations: Fig. 4 (a–e) now cited in the SOKM/Msx1
+  Results section, Fig. 5 in the factor-level section, Fig. 2b and Fig. 3 in
+  the identity-axis section (Springer requires every figure cited in text).
+- Abstract: OSK now defined (OCT4–SOX2–KLF4); "either Roux tissue" reworded to
+  "either screened tissue (mesenchymal and adipocyte)" for readers outside the
+  subfield; abstract now 240 words (limit 250).
+- Introduction: "non-OSK" defined at first use (OCT4, SOX2, KLF4).
+- Style: remaining "In-vivo" occurrences normalised to "In vivo" (section
+  heading, Table 1, cover letter).
+- Main text 10,183 words; docx rebuilt; no statistic changed.
+
 ## v3.14 (2026-12-19) — GeroScience reviewer pass on the GeroScience manuscript (no number changes)
 
 - Abstract (now 234 words, within 150–250): abbreviations defined (OSKM,
