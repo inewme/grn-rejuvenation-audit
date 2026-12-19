@@ -4,6 +4,37 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.17 (2026-12-19) — External review pass on the GeroScience manuscript (M1–M4, m1–m8)
+
+- M1 candidate-layer scope: Table 2 placeholder rows (Microglia/Cycling §) removed,
+  caption explains omission; abstract and Discussion "Implications for geroscience"
+  narrowed to the interpretable scope (three SVZ types; Neuroblast capacity-only,
+  OPC via Cebpe; none in Microglia/Cycling); Fig. 1 legend insets sentence adjusted.
+- M2 orientation: new Methods paragraph "Orientation of the propagation readout"
+  (forward = TF output onto module; received = TF input from module regulators);
+  states the choice is structural (each setting uses the only non-degenerate
+  orientation) and cites the forward-orientation SVZ sensitivity (ρ = 0.10) and
+  reverse-drift factor-level sensitivity (p = 0.82).
+- M3: Limitation (xiii) added — scoring substrate not externally validated, so the
+  size = 1 null is pipeline/regime-specific.
+- M4: pre-specification wording strengthened with the verified commit timeline —
+  plan in initial release commit 26cd68b (2026-12-02), first archived validation
+  outputs in commit 929c199 (2026-12-04, scripts 63–66); "archived-before-analysis
+  rather than formally registered".
+- m1: "Supplementary Table S2" wording; m2: S1 Appendix K added (scripts 61–69 map
+  + Perturb-seq/TRRUST processing detail moved from Methods); m3: figshare DOIs for
+  the Sengstack data added (paper deposits on figshare, not GEO;
+  10.6084/m9.figshare.30898748); DOI 10.1073/pnas.2515183123 verified resolving.
+- m4: Sengstack reference renumbered to [7] (cited at first Intro mention);
+  references 7–15 shifted; strict first-appearance order 1–18 verified programmatically.
+- m5: figures are the audited post-correction set (same files embedded in the
+  validated v1.1.2 docx build); Fig. 4d rank-1-of-15 claim from audited results.
+- m6: Methods Perturb-seq/TRRUST subsection trimmed (procedural detail moved to S1
+  Appendix K); m7: abstract OSKM expansion simplified; abstract now 247 words.
+- m8: cover letter rewritten — three deliverables foregrounded, positioning vs
+  Yücel/Asiabani, refs 4/18 status note, preprint v1→v2 audit relationship.
+- Main text 10,140 words; docx rebuilt; no statistic changed.
+
 ## v3.16 (2026-12-19) — Submission folder layout: docs/geroscience
 
 - `docs/GeroScience_submission/` renamed to `docs/geroscience/` (parallel to
