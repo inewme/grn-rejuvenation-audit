@@ -4,6 +4,21 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.21 (2026-12-19) — Fifth review pass (post-fix re-read)
+
+- Methods Translational annotation: functional-class list aligned with the
+  archived schema (DNA-binding TF, TF cofactor, signalling ligand/receptor,
+  enzyme, poorly characterised) — "cell-cycle regulator" removed (no archived
+  factor carries that class).
+- Table 2 note: "13 combinations" corrected to "11 candidates across the five
+  interpretable types … plus the two flagged degenerate placeholders; 13 rows".
+- Methods: "flagged as non-candidates" in the archive reworded to "both
+  objectives exactly zero; not candidates" (the archive rows are not
+  explicitly flagged; S1 Table S3 flags them).
+- Methods SOKM paragraph: group labels defined (Tg+/Dox− baseline, Tg+/Dox+
+  induced, Tg−/Dox+ doxycycline-only control, NegCtrl negative control).
+- Abstract 247 words; docx rebuilt (5 figures, 2 tables); no statistic changed.
+
 ## v3.20 (2026-12-19) — Fourth external review pass (pre-submission consistency)
 
 - Fig 1 legend corrected for OPC/Neuroblast: only their drift is zero (pool
