@@ -4,6 +4,51 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.11 (2026-12-19) — Sixth review round: statistical wording precision, no number changes
+
+All changes are wording/calibration statements; every numeric value remains
+traceable to the same archived files (no result files regenerated).
+
+- Abstract/2.3 power phrasing: "powered only to exclude |ρ| ≳ 0.5" (which
+  conflated the permutation-null p95 with power) replaced by "observed |ρ| ≲ 0.5
+  sit inside the permutation null and the 80%-power detection threshold is
+  |ρ| ≈ 0.67 (Fisher-z, n = 15)"; abstract states the null band reaches |ρ| ≈ 0.5
+  with 80% power only at |ρ| ≳ 0.67. The n = 5 OSK "|ρ| ≳ 0.9" statement is
+  unchanged (that one is exact-permutation-correct).
+- Abstract/Introduction factor-level claim now scoped: "all |ρ| ≤ 0.10" →
+  "primary-level |ρ| ≤ 0.10, mode strata ≤ 0.15, all permutation-calibrated
+  non-significant" (the CRISPRa-only rejuvenation stratum is −0.154).
+- Abstract candidate-layer sentence aligned with 2.2/Limitations 9: replaces
+  "interpretable full-capacity frontiers in four lineages" (which wrongly counted
+  OPC among the dual-axis-interpretable types) with the per-type enumeration
+  (astro/qNSC + endothelial both-objectives interpretable, neuroblast
+  capacity-only, OPC scale resting on Cebpe); the abstract's bare "(§)" pointer
+  replaced by "flagged as degenerate".
+- 2.8 descriptive check: the verified-factor ranking basis made explicit
+  (forward predicted-rejuvenation influence, descending, over the 114
+  GRN-covered TFs) and the 109-tested-TF ranks added (EZH2 102, E2F3 73,
+  STAT3 92, ZFX 87 — computed from archived predicted_scores.csv).
+- 2.8 caveat (iv): rejuvenation-axis strength residual now reported alongside
+  the identity-axis residual (per-TF ρ = −0.06, p = 0.53; all-groups p = 0.57;
+  from archived power_strength_audit.csv).
+- TRRUST audit sentence: "uncorrected for multiplicity across the reported
+  metrics and layers" added; AUROC 0.52 flagged as near-uninformative at the
+  2.4M-pair scale.
+- 2.2: "Random combinations never dominated" reworded to the draw-scope claim
+  with its Monte-Carlo one-sided 95% upper bound (0 of 5,000 draws, ≈ 6×10⁻⁴
+  per type, rule of three).
+- 2.2 first mention of the selection rule now notes that "most-negative"
+  selects the smallest positive mean (signed couplings are positive throughout
+  these types; full clarification remains in Methods).
+- Table 2: OPC and Neuroblast drift cells now carry the "†" degeneracy marker
+  (previously only implied by the note text); table note prefixed accordingly.
+- "Two published resources" → "Two publicly available resources" ([17] is a
+  preprint); the two remaining review-status clauses for ref 16 ("published
+  while this work was under review" / "published during review") dropped to
+  match the established preprint-anchored phrasing (the timing facts stay in
+  2.8's "executed for the present submission").
+- Abstract recompressed to 351 words after the additions.
+
 ## v3.10 (2026-12-19) — Fifth review round: stale 169-351 count fixed, gladyshev_crossref regenerated
 
 - `results/modules_svz/gladyshev_crossref.csv` was still the commit-929c199
