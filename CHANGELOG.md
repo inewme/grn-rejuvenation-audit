@@ -4,6 +4,25 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.10 (2026-12-19) — Fifth review round: stale 169-351 count fixed, gladyshev_crossref regenerated
+
+- `results/modules_svz/gladyshev_crossref.csv` was still the commit-929c199
+  pre-self-loop-correction snapshot: its note fields embedded regulator counts
+  169-351 (pre-fix values, and not even the pre-fix min-max; true pre-fix range
+  was 55-351) and pre-fix ranks (Foxo1 OPC rank 37, in_pool yes). Regenerated
+  from the current archives: aging-module regulators per type are now 168/184/
+  213/57/96/157/55 (range 55-213); Batf3 OPC master-reg rank 12 / pool rank 11,
+  oligodendrocyte rank 45 / pool rank 31; Foxo1 is no longer among the OPC
+  aging-module regulators after the correction (in_pool no). The known_MR list
+  (Foxo1, Batf3, Ezh2, Parp1 per type) is unchanged.
+- Manuscript 2.6 updated accordingly ("55-213 aging-module regulators per type",
+  Ezh2 "as a module gene" only in the Cycling identity module, Batf3 "pool rank",
+  Foxo1 dropped-from-pool clause). Also: P(random dominates baseline) now stated
+  as 0 of 5,000 draws (resolution 2e-4); "literal 42-recipe orientation" renamed
+  to "reverse (received) orientation"; FPR Monte-Carlo interval 5.4-7.4% ->
+  5.4-7.6% (Wilson); the six remaining "during revision" phrasings reworded to
+  preprint-anchored language ("after the preprint").
+
 ## v3.9 (2026-12-19) — Second review round: forward-orientation sensitivity, pool-30 correlation, consistency fixes (Zenodo v1.1.2)
 
 - Forward-orientation sensitivity (script 42 v1.1.2): emits

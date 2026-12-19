@@ -1,17 +1,18 @@
 type,known_MR,rank_in_aging_module,in_pool,note
-OPC,Foxo1,37,yes,known rejuvenation-associated TF
-Oligodendrocyte,Batf3,46,yes,
-Astrocyte_qNSC,Ezh2,absent,no,not among 169 aging-module regulators
-Astrocyte_qNSC,Parp1,absent,no,
-OPC,Ezh2,absent,no,not among 351 aging-module regulators
-OPC,Parp1,absent,no,
-Oligodendrocyte,Ezh2,absent,no,
-Oligodendrocyte,Parp1,absent,no,
-Microglia,Ezh2,absent,no,only 69 regulators
-Microglia,Parp1,absent,no,
-Neuroblast,Ezh2,absent,no,
-Neuroblast,Parp1,absent,no,
-Endothelial,Ezh2,absent,no,
-Endothelial,Parp1,absent,no,
-Cycling,Ezh2,absent,no,only 55 regulators; Ezh2 found only in Cycling identity module (score 0.24)
-Cycling,Parp1,absent,no,
+OPC,Foxo1,absent,no,not among the 184 aging-module regulators after the self-loop correction
+Oligodendrocyte,Batf3,45,yes,"pool rank 31 (top-50 aging minus identity top-30, OSKM excluded)"
+OPC,Batf3,12,yes,"pool rank 11 (top-50 aging minus identity top-30, OSKM excluded)"
+Astrocyte_qNSC,Ezh2,absent,no,not among the 168 aging-module regulators after the self-loop correction
+OPC,Ezh2,absent,no,not among the 184 aging-module regulators after the self-loop correction
+Oligodendrocyte,Ezh2,absent,no,not among the 213 aging-module regulators after the self-loop correction
+Microglia,Ezh2,absent,no,not among the 57 aging-module regulators after the self-loop correction
+Neuroblast,Ezh2,absent,no,not among the 96 aging-module regulators after the self-loop correction
+Endothelial,Ezh2,absent,no,not among the 157 aging-module regulators after the self-loop correction
+Cycling,Ezh2,absent,no,"not among the 55 aging-module regulators after the self-loop correction; as a module gene, Ezh2 appears only in the Cycling identity module"
+Astrocyte_qNSC,Parp1,absent,no,not among the 168 aging-module regulators after the self-loop correction
+OPC,Parp1,absent,no,not among the 184 aging-module regulators after the self-loop correction
+Oligodendrocyte,Parp1,absent,no,not among the 213 aging-module regulators after the self-loop correction
+Microglia,Parp1,absent,no,not among the 57 aging-module regulators after the self-loop correction
+Neuroblast,Parp1,absent,no,not among the 96 aging-module regulators after the self-loop correction
+Endothelial,Parp1,absent,no,not among the 157 aging-module regulators after the self-loop correction
+Cycling,Parp1,absent,no,not among the 55 aging-module regulators after the self-loop correction
