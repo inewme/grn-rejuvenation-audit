@@ -178,7 +178,7 @@ The following scripts were used while interfacing with the NetID package during 
 
 **50_tage_svz.py** *(supports Results ("Robustness"))* — tAge clock on 21 SVZ pseudobulk samples (young controls as reference); comparison with the pastamouse ordering.
 
-**51_druggability.py** *(supports Discussion; Table 2 columns)* — Knowledge-based translational annotation of candidate factors: direct/pathway/protein-modulator precedents and AAV-packaging feasibility, in evidence tiers. Regenerated for the corrected representative set (v1.1.1; 6/22 unique representative factors with precedents).
+**51_druggability.py** *(supports Discussion; Table 2 columns)* — Knowledge-based translational annotation of candidate factors: direct/pathway/protein-modulator precedents and AAV-packaging feasibility, in evidence tiers. Regenerated for the corrected representative set (v1.1.1; 6/19 unique representative factors with precedents across the five interpretable types; the archived table retains the two degenerate types' pool-order placeholders, flagged).
 
 **55_identity_axis_robustness.py** *(supports Results ("Back-validation on the Roux screens and audit of the identity axis"))* — Post-hoc audit of the identity axis: recomputation of predicted drift with the calibrated aging threshold, permutation joint null, size-stratified correlations, same-size SOKM control and young-GRN control.
 
@@ -264,6 +264,25 @@ Pipeline corrections: 1,048 TF→itself self-edges excluded; Pareto routine dire
 SOKM timecourses: msc_sokm 20,272 and adipo_sokm 31,869 QC-passing cells; pseudobulk drift 0.204/0.202 (young/aged msc) and 0.200/0.176 (adipo); per-cell drift medians 0.32–0.42; composition L2 0.44–0.46 (adipo); doxycycline-only controls 0.026–0.054 (3–4× smaller); per-cell drift across pseudotime quintiles 0.48 → 0.11 (msc) and 0.55 → 0.16 (adipo); Pasta age dips to −23.3 (adipo quintile 2) then rebounds. Msx1: 1,052 QC-passing aged cells; AdipoA n = 510, LungMyo n = 247 baselines; predicted identity-influence 0.206 (null mean 0.117, p95 0.318, p = 0.094) and 0.061 (null mean 0.091, p = 0.496); measured drift 0.178 versus 0.101 (AdipoA), 0.090 versus 0.083 (LungMyo); Pasta AdipoA Tg+ −7.3 versus Tg− −11.9.
 
 Factor-level Perturb-seq: 36,514 cells × 36,601 genes; 200 TF arms plus six non-targeting controls; 22,838 assigned cells; 326 TF × direction groups (192 TFs, n ≥ 30); PD32 control arm 5,530 cells (wild type 4,348 + non-targeting 1,182) × 11,083 genes; 5,737 consensus TF–TF edges covering 114 perturbed TFs; 187 groups (109 TFs) covered, 139 groups (83 TFs) excluded; excluded versus covered readouts: rejuvenation 0.29 versus 0.28 (sd 0.23 versus 0.25), identity drift 0.0055 versus 0.0058, 6.5% versus 10.2% above the 90th percentile. Aging module 19 genes; identity module top 3,000 HVGs; guide-positive global shift mean +0.16 (CRA) and +0.38 (CRI). 14-test family: primary TF-level, all-groups, CRA-only, CRI-only, Spearman-flavoured, age-up-restricted, direction-centred, HVG-identity, reverse-drift and related sensitivity tests. Power: 80% power excludes |ρ| ≥ 0.27 (n = 109), ≥ 0.20 (n = 187), ≥ 0.28–0.29 (n = 89–98); simulation 82% at ρ = 0.27, 90% at ρ = 0.30, 6.4% false-positive rate at ρ = 0 (95% interval 5.4–7.6%; 2,000 simulations). Strength: identity drift versus mean |log2FC| ρ = +0.96 (R² = 0.905); rejuvenation −0.54 to −0.61; identity versus rejuvenation −0.62; residuals +0.16 (p = 0.09) and −0.06 (p = 0.53); all-groups residual p = 0.11 / 0.57. Verified factors: EZH2 107th, E2F3 76th, STAT3 96th, ZFX 90th over the 114 GRN-covered TFs (102nd, 73rd, 92nd, 87th within the 109 tested TFs). TRRUST audit: 1,000 inferred-only and 200 full-universe permutations; self-pairs excluded at edge construction and in the audit (27 TRRUST self-regulation entries dropped); 456 gold pairs over 2.4 million directed node pairs; 16 recoverable gold edges among 7,080 TF–gene correlation edges.
+
+
+**Table S3. Full candidate table (all representative combinations per type; values as fractions of the per-type maxima).** Rows for Microglia and Cycling are the degenerate types' pool-order placeholders retained in the archived table and are not candidates; Table 2 in the main text lists the flagship representative(s) only. Per-factor efficiency = raw rejuvenation score per factor.
+
+| Type | Combination | Size | Rejuvenation (frac) | Drift (frac) | Per-factor efficiency | Note |
+|---|---|---|---|---|---|---|
+| Astrocyte_qNSC | Pcbd1 + Bcl6b | 2 | 1.000 | 1.000 | 0.042 | candidate |
+| Astrocyte_qNSC | Sox10 + Bcl6b | 2 | 0.995 | 0.000 | 0.042 | candidate |
+| OPC | Ahr + Cebpe | 2 | 1.000 | 0.000 | 0.024 | candidate |
+| Oligodendrocyte | Rfx4 + Dab2 + Maf | 3 | 0.728 | 0.184 | 0.073 | candidate |
+| Oligodendrocyte | Dab2 + Sox21 + Hlf | 3 | 0.685 | 0.182 | 0.068 | candidate |
+| Oligodendrocyte | Dab2 + Maf | 2 | 0.657 | 0.179 | 0.098 | candidate |
+| Oligodendrocyte | Myt1 + Maf | 2 | 0.078 | 0.004 | 0.012 | candidate |
+| Oligodendrocyte | Sox21 + Hlf | 2 | 0.044 | 0.003 | 0.007 | candidate |
+| Neuroblast | Ar + Egr4 + Gli1 + Isl1 | 4 | 1.000 | 0.000 | 0.114 | candidate |
+| Endothelial | Msx1 + Ctf1 + Ehf + Eya2 | 4 | 1.000 | 1.000 | 0.073 | candidate |
+| Endothelial | Ctf1 + Ehf + Eya2 | 3 | 0.921 | 0.000 | 0.089 | candidate |
+| Microglia | Alx3 + Alx4 | 2 | 0.000 | 0.000 | 0.000 | pool-order placeholder (degenerate, not a candidate) |
+| Cycling | Ahr + Ankrd7 | 2 | 0.000 | 0.000 | 0.000 | pool-order placeholder (degenerate, not a candidate) |
 
 ---
 

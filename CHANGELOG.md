@@ -4,6 +4,44 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.20 (2026-12-19) — Fourth external review pass (pre-submission consistency)
+
+- Fig 1 legend corrected for OPC/Neuroblast: only their drift is zero (pool
+  combinations lie on the zero-drift axis); only Microglia/Cycling collapse to
+  the origin (both objectives zero).
+- 22 → 19 unique representative factors (five interpretable types; 15 (79%)
+  DNA-binding TFs; 6/19 modulator precedents); Methods + Results (2 places) +
+  S1 51_druggability note; archived candidate table noted to retain the two
+  degenerate types' pool-order placeholders.
+- SOKM fold-changes and controls reconciled with the archive: 3–8× (pseudobulk)
+  and 2.5–4× (per-cell) vs doxycycline-only (Tg−/Dox+; 0.026–0.030) and
+  negative-control (NegCtrl; 0.033–0.054) groups; Tg+/Dox− is the baseline
+  (drift 0 by definition). Text (2 places) + Fig 4 legend aligned.
+- Abbreviations defined at first mention: SOKM (SOX2–OCT4–KLF4–MYC) in abstract
+  and Introduction; SVZ in abstract; BH in Methods.
+- "Induced cells are displaced far beyond any control" scoped to the drift
+  readouts (msc composition L2 is not discriminative).
+- "Candidate capacity shows no cleaner correspondence": cross-type Spearman
+  ρ = 0.14 (n = 7, n.s.) now reported.
+- Reverse-support quantification added (aging-module genes acting as regulators:
+  29/189/41/6/20/62/8 per type); OSK-anchored threshold stated (≥2 of 3 OSK
+  factors present in the merged graph).
+- Node-class asymmetry justified (rejuvenation on aging-module genes; drift on
+  identity-module regulators, because type-marker genes are almost never
+  regulators: 2–15 per type).
+- BH wording fixed (BH across the 14-test family = 0.97 for all tests); Fig 5
+  legend notes values shown are all-groups (primary per-TF in text).
+- Supplementary Table S3 added (full candidate table, 13 rows, 3 decimals,
+  placeholders flagged); Table 2 note points to it.
+- Abstract adds the SOKM transient identity-erosion finding; now 247 words
+  (≤250).
+- Limitations (ii) notes the Perturb-seq identity readout is global
+  transcriptomic displacement dominated by strength (R² = 0.90).
+- Not changed: reference "et al." style (full author lists not in repo; check
+  at proof) and the Pasta/Nature volume-issue details (verify online); preprint
+  line awaits the v2 DOI.
+- No statistic changed; docx + S1 docx rebuilt; all key-string checks pass.
+
 ## v3.19 (2026-12-19) — Third external review pass (figure–legend consistency)
 
 - Fig 1 regenerated (script 44): Microglia and Cycling insets now read
