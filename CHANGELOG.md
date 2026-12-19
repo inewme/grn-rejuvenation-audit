@@ -4,6 +4,22 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.19 (2026-12-19) — Third external review pass (figure–legend consistency)
+
+- Fig 1 regenerated (script 44): Microglia and Cycling insets now read
+  "no interpretable candidate layer (pool-wide scores exactly zero)" instead
+  of the deleted placeholder combinations (Alx3+Alx4 / Ahr+Ankrd7); Fig 1
+  legend last sentence simplified to match; Fig 2 unchanged (identical hash).
+- Fig 3 legend aligned with the actual figure: removed the non-existent
+  "size-stratified panels" and "OSKM labelled" claims; describes the six
+  scatter panels, panel-level ρ/p, the Fisher-combined permutation-calibrated
+  joint null (msc nominal 0.0026 / empirical 0.008; adipo 0.2585 / 0.250) and
+  SOKM label; size-stratified results pointed to Results and Table S2.
+- Cover letter: "is being updated (v2)" → "will be updated (v2)".
+- Figure folder deduplicated: only Fig1–Fig5.png remain; build_docx.py updated
+  to map to them; docx rebuilt (5 images, new Fig1 verified embedded).
+- No statistic changed; main text 10,140 words, abstract 228 words.
+
 ## v3.18 (2026-12-19) — Second external review pass on the GeroScience manuscript
 
 - Orientation mechanism corrected (3 places: Methods orientation paragraph,

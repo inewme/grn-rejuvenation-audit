@@ -16,11 +16,11 @@ from docx.text.paragraph import Paragraph
 BASE = os.path.dirname(os.path.abspath(__file__))
 
 FIGS = [
-    ("Fig. 1.", "fig1_svz_pareto_frontiers.png"),
-    ("Fig. 2.", "fig2_roux_validation.png"),
-    ("Fig. 3.", "fig3_identity_evidence.png"),
-    ("Fig. 4.", "fig4_sokm_validation.png"),
-    ("Fig. 5.", "fig5_pdx_validation.png"),
+    ("Fig. 1.", "Fig1.png"),
+    ("Fig. 2.", "Fig2.png"),
+    ("Fig. 3.", "Fig3.png"),
+    ("Fig. 4.", "Fig4.png"),
+    ("Fig. 5.", "Fig5.png"),
 ]
 
 

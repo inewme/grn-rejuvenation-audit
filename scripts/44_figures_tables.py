@@ -110,11 +110,17 @@ for ax, ty in zip(axes, types):
     if len(sel):
         ax.set_ylim(-0.02, 1.95)
         ax.set_yticks([0.0, 0.25, 0.5, 0.75, 1.0])
-        flag = sel.rejuvenation_frac.idxmax()
-        others = [i for i in sel.index if i != flag][:2]
-        lines = [f"{sel.loc[i].factors} ({sel.loc[i].rejuvenation_frac:.2f})"
-                 for i in [flag] + others]
-        txt = "selected representatives:\n" + "\n".join(lines)
+        if sel.rejuvenation_frac.max() <= 0.0:
+            # degenerate pool-wide zero scale (Microglia, Cycling after the
+            # pipeline corrections): no interpretable candidate layer -- do not
+            # display placeholder combinations (review round-3 F1).
+            txt = "no interpretable candidate layer\n(pool-wide scores exactly zero)"
+        else:
+            flag = sel.rejuvenation_frac.idxmax()
+            others = [i for i in sel.index if i != flag][:2]
+            lines = [f"{sel.loc[i].factors} ({sel.loc[i].rejuvenation_frac:.2f})"
+                     for i in [flag] + others]
+            txt = "selected representatives:\n" + "\n".join(lines)
         ax.text(0.98, 0.995, txt, transform=ax.transAxes, ha="right", va="top",
                 fontsize=8, zorder=10,
                 bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="0.7", alpha=1.0))
