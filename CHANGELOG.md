@@ -4,6 +4,13 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.16 (2026-12-19) — Submission folder layout: docs/geroscience
+
+- `docs/GeroScience_submission/` renamed to `docs/geroscience/` (parallel to
+  `docs/SCLS_submission/`); contents unchanged: manuscript (md/docx),
+  Supplementary Methods S1, cover letter, build_docx.py, figures
+  (Fig1–Fig5.png plus descriptive-named originals). No content changes.
+
 ## v3.15 (2026-12-19) — Second GeroScience reviewer pass (GLM): figure citations, abbreviation definitions, style
 
 - Fixed missing in-text citations: Fig. 4 (a–e) now cited in the SOKM/Msx1
