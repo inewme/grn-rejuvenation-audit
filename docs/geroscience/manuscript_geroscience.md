@@ -178,23 +178,23 @@ Tissue context and testable predictions. Measured combination effects are decorr
 
 ## References
 
-1. Ocampo A, et al. In vivo amelioration of age-associated hallmarks by partial reprogramming. Cell. 2016;167(7):1719–1733. https://doi.org/10.1016/j.cell.2016.11.055
-2. Roux AE, Kimmel JC, et al. Diverse partial reprogramming strategies restore youthful gene expression and transiently suppress cell identity. Cell Syst. 2022;13(7):574–587.e11. https://doi.org/10.1016/j.cels.2022.05.002
+1. Ocampo A, Reddy P, Martinez-Redondo P, Platero-Luengo A, Hatanaka F, Hishida T, et al. In vivo amelioration of age-associated hallmarks by partial reprogramming. Cell. 2016;167(7):1719–1733. https://doi.org/10.1016/j.cell.2016.11.055
+2. Roux AE, Zhang C, Paw J, Zavala-Solorio J, Malahias E, Vijay T, et al. Diverse partial reprogramming strategies restore youthful gene expression and transiently suppress cell identity. Cell Syst. 2022;13(7):574–587.e11. https://doi.org/10.1016/j.cels.2022.05.002
 3. Yücel AD, Stevens HP, Tyshkovskiy A, Gladyshev VN. Conserved master regulators orchestrate cellular reprogramming-induced rejuvenation. bioRxiv. 2025. https://doi.org/10.1101/2025.11.27.690899
 4. Asiabani A, et al. Predicting and scoring partial reprogramming: a gene-regulatory-network reanalysis of a pooled Yamanaka-factor screen in aged mesenchymal stromal cells. Zenodo. 2026. https://doi.org/10.5281/zenodo.23513338
-5. Xu L, Ramirez-Matias J, Hauptschein M, et al. Restoration of neuronal progenitors by partial reprogramming in the aged neurogenic niche. Nat Aging. 2024;4(4):546–567. https://doi.org/10.1038/s43587-024-00594-3
+5. Xu L, Ramirez-Matias J, Hauptschein M, Sun ED, Lunger JC, Buckley MT, et al. Restoration of neuronal progenitors by partial reprogramming in the aged neurogenic niche. Nat Aging. 2024;4(4):546–567. https://doi.org/10.1038/s43587-024-00594-3
 6. Kimmel JC, Kelley DR. Semisupervised adversarial neural networks for single-cell classification. Genome Res. 2021;31(10):1781–1793. https://doi.org/10.1101/gr.268581.120
-7. Sengstack J, Zheng J, Aghayev T, et al. Systematic identification of single transcription factor perturbations that drive cellular and tissue rejuvenation. Proc Natl Acad Sci U S A. 2026;123(2):e2515183123. https://doi.org/10.1073/pnas.2515183123
+7. Sengstack J, Zheng J, Aghayev T, Bieri G, Mobaraki M, Lin J, et al. Systematic identification of single transcription factor perturbations that drive cellular and tissue rejuvenation. Proc Natl Acad Sci U S A. 2026;123(2):e2515183123. https://doi.org/10.1073/pnas.2515183123
 8. Traag VA, Waltman L, van Eck NJ. From Louvain to Leiden: guaranteeing well-connected communities. Sci Rep. 2019;9:5233. https://doi.org/10.1038/s41598-019-41695-z
 9. Wolf FA, Angerer P, Theis FJ. SCANPY: large-scale single-cell gene expression data analysis. Genome Biol. 2018;19:15. https://doi.org/10.1186/s13059-017-1382-0
-10. Salignon J, Tsiokou M, Marques P, et al. Pasta, a versatile transcriptomic clock, maps the chemical and genetic determinants of aging and rejuvenation. Adv Sci. 2026;13(57):e76740. https://doi.org/10.1002/advs.76740
+10. Salignon J, Tsiokou M, Marqués P, Rodríguez-Diaz E, Ang H, Pietrocola F, et al. Pasta, a versatile transcriptomic clock, maps the chemical and genetic determinants of aging and rejuvenation. Adv Sci. 2026;13(57):e76740. https://doi.org/10.1002/advs.76740
 11. de Lima Camillo LP. pyaging: a Python-based compendium of GPU-optimized aging clocks. Bioinformatics. 2024;40(6):btae200. https://doi.org/10.1093/bioinformatics/btae200
-12. Tyshkovskiy A, Kholdina D, Davitadze M, et al. Universal transcriptomic hallmarks of mammalian ageing and mortality. Nature. 2026;654(8117):173–188. https://doi.org/10.1038/s41586-026-10542-3
+12. Tyshkovskiy A, Kholdina D, Davitadze M, Molière A, Moldakozhayev A, Tongu Y, et al. Universal transcriptomic hallmarks of mammalian ageing and mortality. Nature. 2026;654(8117):173–188. https://doi.org/10.1038/s41586-026-10542-3
 13. Wang W, Wang Y, Lyu R, Grün D. Scalable identification of lineage-specific gene regulatory networks from metacells with NetID. Genome Biol. 2024;25(1):275. https://doi.org/10.1186/s13059-024-03418-0
-14. Setty M, Kiseliovas V, Levine J, et al. Characterization of cell fate probabilities in single-cell data with Palantir. Nat Biotechnol. 2019;37(4):451–460. https://doi.org/10.1038/s41587-019-0068-4
+14. Setty M, Kiseliovas V, Levine J, Gayoso A, Mazutis L, Pe'er D. Characterization of cell fate probabilities in single-cell data with Palantir. Nat Biotechnol. 2019;37(4):451–460. https://doi.org/10.1038/s41587-019-0068-4
 15. Huynh-Thu VA, Irrthum A, Wehenkel L, Geurts P. Inferring regulatory networks from expression data using tree-based methods. PLoS One. 2010;5(9):e12776. https://doi.org/10.1371/journal.pone.0012776
-16. Han H, Cho JW, Lee S, et al. TRRUST v2: an expanded reference database of human and mouse transcriptional regulatory interactions. Nucleic Acids Res. 2018;46(D1):D380–D386. https://doi.org/10.1093/nar/gkx1108
-17. Hao Y, Hao S, Andersen-Nissen E, et al. Integrated analysis of multimodal single-cell data. Cell. 2021;184(13):3573–3587.e29. https://doi.org/10.1016/j.cell.2021.04.048
+16. Han H, Cho JW, Lee S, Yun A, Kim H, Bae D, et al. TRRUST v2: an expanded reference database of human and mouse transcriptional regulatory interactions. Nucleic Acids Res. 2018;46(D1):D380–D386. https://doi.org/10.1093/nar/gkx1108
+17. Hao Y, Hao S, Andersen-Nissen E, Mauck WM 3rd, Zheng S, Butler A, et al. Integrated analysis of multimodal single-cell data. Cell. 2021;184(13):3573–3587.e29. https://doi.org/10.1016/j.cell.2021.04.048
 18. Kriukov D, Khrameeva EE, Gladyshev VN, Dmitriev SE, Tyshkovskiy A. Longevity and rejuvenation effects of cell reprogramming are decoupled from loss of somatic identity. bioRxiv. 2022. https://doi.org/10.1101/2022.12.12.520058
 
 ## Figure legends

@@ -4,6 +4,26 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.22 (2026-12-19) — Reference list completed (Springer Vancouver)
+
+- Author lists expanded to the first six authors + "et al." (or all authors when
+  ≤6) for refs 1, 2, 5, 7, 10, 12, 14, 16, 17; ref 14 (Setty et al., 6 authors)
+  now lists all six and drops "et al.".
+- Ref 2 corrected: Roux AE, Zhang C, Paw J, Zavala-Solorio J, Malahias E,
+  Vijay T, et al. (Kimmel is the senior/last author, not second).
+- Ref 10 verified online: Adv Sci 2026;13(57):e76740 (Wiley: Volume 13,
+  Issue 57, e76740; 7 authors: Salignon, Tsiokou, Marqués, Rodríguez-Diaz,
+  Ang, Pietrocola, Riedel).
+- Ref 12 verified online: Nature 2026;654(8117):173–188 (DOI
+  10.1038/s41586-026-10542-3; first six authors Tyshkovskiy, Kholdina,
+  Davitadze, Molière, Moldakozhayev, Tongu).
+- Unchanged (already correct): refs 3 (4 authors), 6, 8, 9, 11 (single
+  author), 13, 15, 18 (5 authors; order confirmed against Kriukov thesis
+  publication list).
+- Ref 4 (Asiabani, Zenodo) could not be re-verified online from here; left as
+  "Asiabani A, et al." pending an author check against the Zenodo record.
+- docx rebuilt (5 figures, 2 tables); no text/statistic change.
+
 ## v3.21 (2026-12-19) — Fifth review pass (post-fix re-read)
 
 - Methods Translational annotation: functional-class list aligned with the
