@@ -4,6 +4,23 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.12 (2026-12-19) — Bioinformatics version: compressed Original Paper + preserved full snapshot
+
+- The full current manuscript (main text 15,468 words, commit 3e6cf59) was
+  snapshotted to `docs/archive/full_scls_20261219/` (md, docx, pdf) before any
+  compression; `docs/SCLS_submission/` is untouched.
+- New Bioinformatics-format manuscript in `docs/Bioinformatics_submission/`:
+  main text ~6,900 words, total ~7,900 excluding references (upper end of
+  recently published Bioinformatics research articles; PMC sample max 8,659),
+  structured abstract (Motivation / Results / Availability and Implementation /
+  Contact / Supplementary Information), author–year (Oxford SCIMED) references,
+  embedded 5 figures + 2 tables, availability and data-availability statements.
+- No numbers changed: every statistic in the compressed text is carried over
+  from the v3.11 full text and the same archived result files.
+- `Supplementary_Methods_S1_bioinformatics.md` = S1 + Appendix J (audit summary
+  Table S2 and details moved from the compressed main text).
+- Cover letter for Bioinformatics added.
+
 ## v3.11 (2026-12-19) — Sixth review round: statistical wording precision, no number changes
 
 All changes are wording/calibration statements; every numeric value remains
