@@ -4,6 +4,24 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.14 (2026-12-19) — GeroScience reviewer pass on the GeroScience manuscript (no number changes)
+
+- Abstract (now 234 words, within 150–250): abbreviations defined (OSKM,
+  SOKM, OSK), tissue specified for the identity joint p (mesenchymal p = 0.008;
+  adipocyte p = 0.25), "nominally significant" wording, n = 15 noted.
+- Introduction: added geroscience framing sentence (safety of partial
+  reprogramming as an aging intervention).
+- Discussion: added "Implications for geroscience" paragraph (size/identity
+  axes for regimen design, intermittent schedules from SOKM dynamics,
+  candidate table as hypothesis generation).
+- Limitations expanded and renumbered: identity defined operationally
+  (transcriptomic readouts, no functional assays, mouse only); no family-wise
+  correction across all audit tests (pre-specified tests carry inferential
+  weight); Pasta/OSK etc. renumbered (i)–(xii).
+- Statistics: Monte-Carlo resolution note (1/500 = 0.002; 1/5,000; 1/200).
+- Style: "in-vivo"/"in-vitro" normalised to "in vivo"/"in vitro".
+- Main text now 9,945 words; docx rebuilt; no statistic changed.
+
 ## v3.13 (2026-12-19) — GeroScience version (target journal switched from BIB/Bioinformatics)
 
 - The Bioinformatics-format version was removed (`git rm -r docs/Bioinformatics_submission`);
