@@ -4,6 +4,31 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.9 (2026-12-19) — Second review round: forward-orientation sensitivity, pool-30 correlation, consistency fixes (Zenodo v1.1.2)
+
+- Forward-orientation sensitivity (script 42 v1.1.2): emits
+  `forward_orientation_sensitivity.csv` (M[module, TF] per-type pool maxima and
+  OSK fractions). Forward reading removes the received-orientation rejuvenation
+  degeneracy (nonzero pool scores in all 7 types, maxima 4.2–5.6 raw) and the
+  OSK-topology correlation remains null (rho = 0.10, exact permutation p = 0.95,
+  n = 5); drift degeneracy persists in OPC/Microglia/Neuroblast/Cycling under
+  both readings. Received-orientation outputs unchanged (predictions/frontiers
+  identical to v1.1.1).
+- Script 49d v1.1.2: adds `pool30_rej_rho` (full-pool vs trimmed-pool
+  rejuvenation-score Pearson correlation over the shared combination space) =
+  1.0 in the five score-bearing types; the manuscript's pool-30 claim is now
+  archive-backed (previously unsupported wording removed).
+- Manuscript consistency fixes: 2.2 objective definitions now carry explicit
+  received-direction index notation plus a conceptual justification; 2.8
+  corrected "each assayed in both modes" -> 78 both / 31 single of 109 TFs;
+  top-candidate conventions of 49b/49d vs Table 2 flagship defined in Methods;
+  abstract "no informative proposal" vs Table 2 placeholder contradiction
+  resolved; interpretability enumeration unified (neuroblast capacity-
+  interpretable added); seed "rho >= 0.98" -> mean >= 0.98 (min 0.94);
+  P(random dominates) scoped; OPC 12.6x unit fixed; FPR 6.4% given a
+  Monte-Carlo sampling interval; "peer review of an earlier version" tied to
+  the preprint DOI; Fig 1 legend wording synced.
+
 ## v3.8 (2026-12-19) — Pareto-frontier fix, full-precision OSK topology, chain rerun (Zenodo v1.1.1)
 
 - Pareto fix: `list_pareto` in scripts 42/49b/49d/60 swept the objective plane

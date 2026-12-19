@@ -87,6 +87,7 @@ def list_pareto(rej, drf):
     return np.array(sorted(front, key=lambda i: drf[i]))
 
 controls_rows, pred_rows = [], []
+fwd_rows = []  # forward-orientation sensitivity (v1.1.2 review round)
 rng = np.random.default_rng(SEED)
 
 for ty in types:
@@ -127,6 +128,10 @@ for ty in types:
     #  direction is only compared to measured expression in 4.3 validation)
     rej_v = np.abs(infl[:, ag_idx]).sum(axis=1)
     drf_v = np.abs(infl[:, id_idx]).sum(axis=1)
+    # forward-orientation sensitivity: per-TF influence ON the modules,
+    # M[module rows, TF column] (the reading 2.8's PDX primary uses)
+    fwd_rej_v = np.asarray(np.abs(M[ag_idx, :][:, rows].todense()).sum(axis=0)).ravel()
+    fwd_drf_v = np.asarray(np.abs(M[id_idx, :][:, rows].todense()).sum(axis=0)).ravel()
     pos = {x: i for i, x in enumerate(all_tfs)}
 
     yq05, ymed = young_stats(ty)
@@ -164,6 +169,16 @@ for ty in types:
     drf = np.concatenate(drf_parts)
     S = np.concatenate(size_parts)
     factors = np.concatenate(fact_parts)
+    fwd_rej = np.concatenate([fwd_rej_v[pij][cl].sum(axis=1) for cl in combo_lists])
+    fwd_drf = np.concatenate([np.abs(fwd_drf_v[pij][cl].sum(axis=1)) for cl in combo_lists])
+    ok_fwd = [t for t in OSK if t in gidx]
+    osk_fwd_rej = float(fwd_rej_v[[pos[t] for t in ok_fwd]].sum()) if ok_fwd else 0.0
+    fwd_rows.append(dict(
+        type=ty,
+        pool_max_fwd_rej_raw=max(float(fwd_rej.max()), 1e-12),
+        osk_fwd_rej_raw=osk_fwd_rej,
+        osk_fwd_frac=osk_fwd_rej / max(float(fwd_rej.max()), 1e-12),
+        pool_max_fwd_drf_raw=max(float(fwd_drf.max()), 1e-12)))
     max_rej_raw = max(float(rej.max()), 1e-12)   # normalize by strongest reachable combo
     max_drf_raw = max(float(drf.max()), 1e-12)
     # per-combo directional coupling: mean signed rho(TF, aging genes); negative =
@@ -256,4 +271,5 @@ for ty in types:
 if pred_rows:
     pd.concat(pred_rows, ignore_index=True).to_csv(os.path.join(OUT, "predictions.csv"), index=False)
 pd.DataFrame(controls_rows).to_csv(os.path.join(OUT, "controls_summary.csv"), index=False)
+pd.DataFrame(fwd_rows).to_csv(os.path.join(OUT, "forward_orientation_sensitivity.csv"), index=False)
 print("PARETO_OPTIMIZER_DONE")

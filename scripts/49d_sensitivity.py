@@ -85,14 +85,22 @@ for ty in types:
         med_d = np.median(drf)
         cand = np.where(drf <= med_d)[0]
         top = fac[cand[np.argmax(rej[cand])]]
-        res[tag] = dict(rej=rej, fac=fac, fidx=set(fac[fidx]), top=top)
+        res[tag] = dict(rej=rej, fac=fac, fidx=set(fac[fidx]), top=top, rej_v=rej_v, names=names)
     ref = res["damp0.5"]
     def jac(a, b):
         u = a | b
         return len(a & b) / len(u) if u else np.nan
     j_damp = [jac(res[f"damp{d}"]["fidx"], ref["fidx"]) for d in (0.25, 0.75)]
     top_damp = [res[f"damp{d}"]["top"] == ref["top"] for d in (0.25, 0.75)]
-    # pool30 has different combo space -> compare top candidate only
+    # pool-30 score stability (v1.1.2 review round): correlate full-pool vs
+    # trimmed-pool rejuvenation scores over the SHARED combination space
+    # (combos entirely within the top-30), Pearson, as for damp_rej_rho
+    posf = {t: i for i, t in enumerate(res["damp0.5"]["names"])}
+    trim_pos = [posf[t] for t in res["pool30"]["names"]]
+    cls_sh = [np.array(list(itertools.combinations(trim_pos, k))) for k in (2, 3, 4)]
+    full_sh = np.concatenate([res["damp0.5"]["rej_v"][cl].sum(axis=1) for cl in cls_sh])
+    trim_sh = np.concatenate([res["pool30"]["rej_v"][cl].sum(axis=1) for cl in cls_sh])
+    pool30_rho = float(np.corrcoef(full_sh, trim_sh)[0, 1]) if len(full_sh) > 1 else float("nan")
     rows.append(dict(
         type=ty,
         damp_jaccard_025=round(float(j_damp[0]), 3),
@@ -100,6 +108,7 @@ for ty in types:
         damp_top_agree=bool(np.all(top_damp)),
         damp_rej_rho=round(float(np.corrcoef(res["damp0.25"]["rej"], res["damp0.75"]["rej"])[0, 1]), 3),
         pool30_top=ref["top"] == res["pool30"]["top"],
+        pool30_rej_rho=round(pool30_rho, 3),
         top_candidate=ref["top"]))
 
 S = pd.DataFrame(rows)
