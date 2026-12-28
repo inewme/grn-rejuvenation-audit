@@ -4,6 +4,15 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.23 (2026-12-28) — Preprint v2 posted; cover-letter facts corrected
+
+- Research Square: revision v2 posted (doi:10.21203/rs.3.rs-12030436/v2).
+- Manuscript Preprint statement now cites both v1 (pre-audit) and v2 (post-audit).
+- Cover letter: v2 wording updated to "posted as v2 at doi:.../v2"; abstract word
+  count corrected 228 -> 247; non-journal references corrected Two -> Three
+  (ref. 3 Yücel bioRxiv, ref. 4 Asiabani Zenodo, ref. 18 Kriukov bioRxiv).
+- docx rebuilt (manuscript 5 figures / 2 tables; cover letter).
+
 ## v3.22 (2026-12-19) — Reference list completed (Springer Vancouver)
 
 - Author lists expanded to the first six authors + "et al." (or all authors when
