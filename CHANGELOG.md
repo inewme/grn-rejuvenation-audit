@@ -4,6 +4,15 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.25 (2026-12-28) — Submitted to GeroScience
+
+- GeroScience (Springer, Editorial Manager jaaa) submission approved on
+  28 Dec 2026; Manuscript Number **JAAA-D-26-04518** (Original Article).
+- Files submitted: manuscript_geroscience.docx (5 embedded figures, 2 tables),
+  Fig1–Fig5.png, Supplementary_Methods_S1_geroscience.docx,
+  cover_letter_geroscience.docx; affiliation "Independent Researcher,
+  Changzhi, China"; preprint v2 cited (10.21203/rs.3.rs-12030436/v2).
+
 ## v3.24 (2026-12-28) — Affiliation city: Zhenjiang -> Changzhi
 
 - Manuscript and cover letter: "Independent Researcher, Changzhi, China".
