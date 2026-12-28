@@ -4,6 +4,11 @@ Reconciles version-to-version number changes in the manuscript so that every
 reported figure has a single, traceable source in `results/`. The manuscript
 reports **only the numbers marked FINAL** below.
 
+## v3.24 (2026-12-28) — Affiliation city: Zhenjiang -> Changzhi
+
+- Manuscript and cover letter: "Independent Researcher, Changzhi, China".
+- docx rebuilt (manuscript 5 figures / 2 tables; cover letter).
+
 ## v3.23 (2026-12-28) — Preprint v2 posted; cover-letter facts corrected
 
 - Research Square: revision v2 posted (doi:10.21203/rs.3.rs-12030436/v2).
